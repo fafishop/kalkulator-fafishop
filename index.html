@@ -391,6 +391,80 @@
       </section>
     </div>
 
+    <!-- SEO Kata Kunci & Deskripsi Produk -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span>3. Rekomendasi Kata Kunci &amp; Deskripsi SEO</span>
+            <span class="lock-icon text-[11px]">🔒</span>
+          </h2>
+          <p class="text-[11px] text-slate-500">Bantu naikkan kunjungan produk di pencarian Shopee &amp; TikTok Shop</p>
+        </div>
+        <span class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-100 px-2 py-0.5 rounded-full shrink-0">Otomatis</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="seoCategory" class="block text-xs font-semibold text-slate-600 mb-1">Kategori Produk</label>
+          <select id="seoCategory" class="input-field text-xs font-semibold bg-white">
+            <option value="hijab">Hijab &amp; Fashion Muslim</option>
+            <option value="kids">Baju &amp; Kebutuhan Anak</option>
+            <option value="fashion">Fashion Wanita, Tas &amp; Sepatu</option>
+            <option value="home">Perlengkapan Rumah &amp; Dapur</option>
+            <option value="beauty">Skincare &amp; Perawatan</option>
+            <option value="food">Makanan &amp; Cemilan</option>
+            <option value="general">Umum / Lainnya</option>
+          </select>
+        </div>
+        <div>
+          <label for="seoAudience" class="block text-xs font-semibold text-slate-600 mb-1">Target Pembeli</label>
+          <input id="seoAudience" type="text" class="input-field text-xs font-medium" placeholder="Contoh: harian, kerja, ibu rumah tangga" value="harian & kerja" />
+        </div>
+      </div>
+
+      <div>
+        <label for="seoHighlights" class="block text-xs font-semibold text-slate-600 mb-1">Keunggulan Utama <span class="text-slate-400 font-normal">(pisahkan dengan koma)</span></label>
+        <input id="seoHighlights" type="text" class="input-field text-xs font-medium" placeholder="Contoh: bahan adem, tidak menerawang, jahit rapi" value="bahan adem, tidak menerawang, jahit rapi" />
+      </div>
+
+      <button id="btnGenerateSeo" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold accent-bg text-white hover:opacity-95 active:scale-95 transition shadow-sm">
+        Buat Rekomendasi Judul, Kata Kunci &amp; Deskripsi
+      </button>
+
+      <!-- SEO Output Wrap -->
+      <div id="seoOutputWrap" class="hidden space-y-3 pt-2 border-t border-slate-100">
+        <!-- Judul SEO -->
+        <div class="rounded-xl bg-purple-50/70 border border-purple-100 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold text-purple-950 uppercase tracking-wide">Rekomendasi Judul Produk</p>
+            <button type="button" id="btnCopySeoTitle" class="text-[10px] font-bold text-purple-800 bg-white border border-purple-200 px-2 py-0.5 rounded-lg hover:bg-purple-50">Salin</button>
+          </div>
+          <p id="seoTitle1" class="text-xs font-bold text-slate-800 leading-snug"></p>
+          <p id="seoTitle2" class="text-xs font-medium text-slate-600 leading-snug border-t border-purple-100 pt-1.5"></p>
+        </div>
+
+        <!-- Kata Kunci & Hashtag -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold text-slate-800 uppercase tracking-wide">Kata Kunci &amp; Hashtag</p>
+            <button type="button" id="btnCopySeoKeywords" class="text-[10px] font-bold text-purple-800 bg-white border border-purple-200 px-2 py-0.5 rounded-lg hover:bg-purple-50">Salin Semua</button>
+          </div>
+          <div id="seoKeywordsChips" class="flex flex-wrap gap-1.5"></div>
+          <p id="seoHashtags" class="text-[11px] text-purple-800 font-medium pt-1 break-words"></p>
+        </div>
+
+        <!-- Deskripsi Produk -->
+        <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold text-slate-800 uppercase tracking-wide">Template Deskripsi Siap Tempel</p>
+            <button type="button" id="btnCopySeoDesc" class="text-[10px] font-bold accent-bg text-white px-2.5 py-0.5 rounded-lg hover:opacity-95">Salin Deskripsi</button>
+          </div>
+          <pre id="seoDescription" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed bg-slate-50 rounded-lg p-2.5 border border-slate-100"></pre>
+        </div>
+      </div>
+    </section>
+
     <!-- Riwayat Tersimpan -->
     <section class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
       <div class="flex items-center justify-between gap-2">
@@ -717,6 +791,19 @@
         activeDevicesLabel: $('activeDevicesLabel'),
         thisDeviceIdLabel: $('thisDeviceIdLabel'),
         buyLinkBtn: $('buyLinkBtn'),
+        seoCategory: $('seoCategory'),
+        seoAudience: $('seoAudience'),
+        seoHighlights: $('seoHighlights'),
+        btnGenerateSeo: $('btnGenerateSeo'),
+        seoOutputWrap: $('seoOutputWrap'),
+        seoTitle1: $('seoTitle1'),
+        seoTitle2: $('seoTitle2'),
+        seoKeywordsChips: $('seoKeywordsChips'),
+        seoHashtags: $('seoHashtags'),
+        seoDescription: $('seoDescription'),
+        btnCopySeoTitle: $('btnCopySeoTitle'),
+        btnCopySeoKeywords: $('btnCopySeoKeywords'),
+        btnCopySeoDesc: $('btnCopySeoDesc'),
         toast: $('toast'),
         toastText: $('toastText')
       };
@@ -1817,6 +1904,146 @@
       els.btnActivateToken.addEventListener('click', activateToken);
       els.tokenInput.addEventListener('input', () => {
         els.tokenInput.value = els.tokenInput.value.toUpperCase();
+      });
+
+      // SEO Keyword & Description Generator
+      const SEO_TEMPLATES = {
+        hijab: {
+          label: 'Hijab & Fashion Muslim',
+          keywords: ['hijab instan', 'jilbab nyaman', 'kerudung harian', 'hijab adem', 'outfit muslimah', 'hijab kekinian', 'jilbab rapi', 'hijab anti ribet'],
+          tags: '#hijabinstan #jilbabnyaman #outfitmuslimah #hijabkekinian #racunshopee #jualanonline'
+        },
+        kids: {
+          label: 'Baju & Kebutuhan Anak',
+          keywords: ['baju anak nyaman', 'setelan anak lucu', 'pakaian anak harian', 'kado anak', 'bahan lembut anak', 'outfit anak kekinian', 'baju anak murah', 'perlengkapan anak'],
+          tags: '#bajuanak #setelananak #outfitanak #kadoanak #rekomendasibunda #racunshopee'
+        },
+        fashion: {
+          label: 'Fashion Wanita, Tas & Sepatu',
+          keywords: ['fashion wanita', 'outfit kekinian', 'tas wanita stylish', 'rekomendasi ootd', 'model terbaru', 'nyaman dipakai', 'kualitas premium', 'harga terjangkau'],
+          tags: '#fashionwanita #ootdkekinian #taswanita #racunshopee #spillproduk #styleharian'
+        },
+        home: {
+          label: 'Perlengkapan Rumah & Dapur',
+          keywords: ['perlengkapan rumah', 'alat dapur praktis', 'hemat tempat', 'solusi rumah rapi', 'barang unik berguna', 'must have rumah tangga', 'mudah dibersihkan', 'awet tahan lama'],
+          tags: '#perlengkapanrumah #alatdapurpraktis #rumahrapi #rekomendasirumah #racunshopee #homedecor'
+        },
+        beauty: {
+          label: 'Skincare & Perawatan',
+          keywords: ['perawatan harian', 'skincare praktis', 'kulit sehat terawat', 'tekstur ringan', 'mudah meresap', 'aroma nyaman', 'cocok pemula', 'perawatan tubuh'],
+          tags: '#skincarepemula #perawatanharian #tipscantik #racunshopee #beautyindonesia #selfcare'
+        },
+        food: {
+          label: 'Makanan & Cemilan',
+          keywords: ['cemilan enak', 'snack kekinian', 'teman santai', 'rasa gurih manis', 'kemasan rapi', 'oleh oleh', 'jajanan viral', 'cocok buat keluarga'],
+          tags: '#cemilanenak #jajananviral #snackkekinian #makananenak #racunshopee #kuliner'
+        },
+        general: {
+          label: 'Produk Pilihan',
+          keywords: ['produk berkualitas', 'harga terbaik', 'best seller', 'siap kirim', 'packing aman', 'rekomendasi belanja', 'praktis dipakai', 'promo spesial'],
+          tags: '#produkberkualitas #bestseller #rekomendasi #racunshopee #belanjahemat #promo'
+        }
+      };
+
+      let lastSeoData = null;
+
+      function copyTextSmart(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(okMsg))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function generateSeoRecommendations() {
+        const name = (els.productName.value || 'Produk Pilihan').trim();
+        const catKey = els.seoCategory.value || 'general';
+        const tpl = SEO_TEMPLATES[catKey] || SEO_TEMPLATES.general;
+        const audience = (els.seoAudience.value || 'harian').trim();
+        const rawHighlights = (els.seoHighlights.value || 'kualitas bagus, nyaman dipakai, siap kirim')
+          .split(',')
+          .map((x) => x.trim())
+          .filter(Boolean);
+        const h1 = rawHighlights[0] || 'kualitas premium';
+        const h2 = rawHighlights[1] || 'nyaman dipakai';
+        const hList = rawHighlights.length ? rawHighlights : ['kualitas premium', 'nyaman dipakai'];
+        const active = isLicenseActive();
+
+        const title1 = `${name} - ${h1} & ${h2} untuk ${audience} | ${tpl.keywords[0]}`;
+        const title2 = `[Ready] ${name} ${h1} | Cocok untuk ${audience} | ${tpl.keywords[1]}`;
+
+        // Build keyword list (in trial mode, show first 3 + locked notice)
+        const baseKeywords = [
+          name.toLowerCase(),
+          `${name.toLowerCase()} ${audience.toLowerCase()}`,
+          ...tpl.keywords
+        ].slice(0, 10);
+
+        const shownKeywords = active ? baseKeywords : baseKeywords.slice(0, 3);
+        const priceNote = lastCalc && lastCalc.sellingPrice > 0 ? formatRp(lastCalc.sellingPrice) : 'Terjangkau';
+
+        const bullets = hList.map((item) => `• ${item.charAt(0).toUpperCase() + item.slice(1)}`).join('\n');
+        const fullDesc = [
+          `${name.toUpperCase()} — SOLUSI ${audience.toUpperCase()} YANG PRAKTIS & NYAMAN`,
+          '',
+          `Sedang mencari ${name.toLowerCase()} yang benar-benar nyaman untuk ${audience}? Produk ini dirancang agar tetap rapi, awet, dan pas dipakai setiap hari.`,
+          '',
+          'Keunggulan Utama:',
+          bullets,
+          `• Harga promo mulai ${priceNote}`,
+          '• Packing rapi & aman sampai tujuan',
+          '',
+          'Catatan Order:',
+          '• Stok selalu diperbarui, silakan langsung checkout sebelum kehabisan.',
+          '• Jika ada pertanyaan warna/ukuran/stok, chat admin terlebih dahulu ya.',
+          '',
+          `${tpl.tags}`
+        ].join('\n');
+
+        els.seoTitle1.textContent = title1;
+        els.seoTitle2.textContent = active ? title2 : '🔒 Aktifkan lisensi penuh untuk melihat variasi judul ke-2';
+
+        els.seoKeywordsChips.innerHTML = shownKeywords
+          .map((kw) => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-purple-200 text-purple-900">${escapeHtml(kw)}</span>`)
+          .join('') + (!active ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">+${baseKeywords.length - shownKeywords.length} kata kunci terkunci 🔒</span>` : '');
+
+        els.seoHashtags.textContent = active ? tpl.tags : '🔒 Hashtag lengkap tersedia untuk lisensi penuh';
+        els.seoDescription.textContent = active
+          ? fullDesc
+          : fullDesc.split('\n').slice(0, 6).join('\n') + '\n\n... [Deskripsi lengkap terkunci pada mode uji coba 🔒]';
+
+        lastSeoData = {
+          titleText: active ? `${title1}\n${title2}` : title1,
+          keywordsText: active ? `${baseKeywords.join(', ')}\n\n${tpl.tags}` : shownKeywords.join(', '),
+          descText: fullDesc
+        };
+
+        els.seoOutputWrap.classList.remove('hidden');
+        showToast(active ? 'Rekomendasi SEO siap disalin!' : 'Pratinjau SEO ditampilkan (mode uji coba).');
+      }
+
+      els.btnGenerateSeo.addEventListener('click', generateSeoRecommendations);
+      els.btnCopySeoTitle.addEventListener('click', () => {
+        if (!lastSeoData) return;
+        copyTextSmart(lastSeoData.titleText, 'Judul produk berhasil disalin!');
+      });
+      els.btnCopySeoKeywords.addEventListener('click', () => {
+        if (!isLicenseActive()) {
+          openLicenseModal(isTrialExpired(), 'Aktifkan lisensi penuh untuk menyalin seluruh kata kunci & hashtag SEO.');
+          return;
+        }
+        if (!lastSeoData) return;
+        copyTextSmart(lastSeoData.keywordsText, 'Kata kunci & hashtag disalin!');
+      });
+      els.btnCopySeoDesc.addEventListener('click', () => {
+        if (!isLicenseActive()) {
+          openLicenseModal(isTrialExpired(), 'Aktifkan lisensi penuh untuk menyalin template deskripsi produk lengkap.');
+          return;
+        }
+        if (!lastSeoData) return;
+        copyTextSmart(lastSeoData.descText, 'Deskripsi produk berhasil disalin!');
       });
 
       // Init
