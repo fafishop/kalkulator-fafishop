@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kalkulator HPP & Margin Marketplace</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f5f3f7;
+      color: #1f1627;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accent-bg { background-color: #5b2c6f; }
+    .accent-bg-dark { background-color: #462057; }
+    .accent-text { color: #5b2c6f; }
+    .accent-border { border-color: #5b2c6f; }
+    .input-field {
+      width: 100%;
+      border: 1.5px solid #e2dae8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f1627;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field:focus {
+      border-color: #5b2c6f;
+      box-shadow: 0 0 0 3px rgba(91, 44, 111, 0.12);
+    }
+    .input-with-prefix { padding-left: 38px; }
+    .input-with-suffix { padding-right: 34px; }
+    input[type="range"] {
+      accent-color: #5b2c6f;
+    }
+    .toast-enter {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- Header -->
+  <header class="accent-bg text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="10" x2="10" y2="10" />
+            <line x1="14" y1="10" x2="16" y2="10" />
+            <line x1="8" y1="14" x2="10" y2="14" />
+            <line x1="14" y1="14" x2="16" y2="14" />
+            <line x1="8" y1="18" x2="16" y2="18" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold leading-tight truncate">Kalkulator HPP & Margin</h1>
+          <p class="text-xs text-purple-100/90 truncate">Cek laba bersih & harga jual aman marketplace</p>
+        </div>
+      </div>
+      <button id="btnReset" type="button" class="text-xs font-semibold bg-white/15 hover:bg-white/25 active:scale-95 transition px-3 py-1.5 rounded-lg shrink-0">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Mode Tabs -->
+    <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-purple-100 grid grid-cols-2 gap-1.5">
+      <button id="tabProfit" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition accent-bg text-white shadow-sm">
+        Cek Laba dari Harga Jual
+      </button>
+      <button id="tabTarget" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-purple-900/70 hover:bg-purple-50">
+        Cari Harga Jual Aman
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+
+      <!-- Left Column: Inputs -->
+      <section class="md:col-span-7 space-y-4">
+
+        <!-- Produk & Modal Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-800">1. Data Produk & Modal (HPP)</h2>
+            <span class="text-[11px] font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full">per pcs</span>
+          </div>
+
+          <div>
+            <label for="productName" class="block text-xs font-semibold text-slate-600 mb-1">Nama Produk (opsional)</label>
+            <input id="productName" type="text" class="input-field font-medium" placeholder="Contoh: Hijab Instan Spandek Premium" value="Hijab Instan Premium" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="hpp" class="block text-xs font-semibold text-slate-600 mb-1">Modal Produk (HPP)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="hpp" type="text" inputmode="numeric" class="input-field input-with-prefix" value="25.000" />
+              </div>
+            </div>
+
+            <div>
+              <label for="packingCost" class="block text-xs font-semibold text-slate-600 mb-1">Biaya Packing</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="packingCost" type="text" inputmode="numeric" class="input-field input-with-prefix" value="1.500" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="adsCost" class="block text-xs font-semibold text-slate-600 mb-1">Biaya Iklan / Lainnya per pcs <span class="text-slate-400 font-normal">(opsional)</span></label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+              <input id="adsCost" type="text" inputmode="numeric" class="input-field input-with-prefix" value="2.000" />
+            </div>
+          </div>
+
+          <!-- Conditional Input: Mode 1 (Harga Jual) -->
+          <div id="modeProfitInput" class="pt-2 border-t border-slate-100">
+            <label for="sellingPrice" class="block text-xs font-bold accent-text mb-1">Harga Jual di Marketplace</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-purple-700">Rp</span>
+              <input id="sellingPrice" type="text" inputmode="numeric" class="input-field input-with-prefix border-purple-300 text-base" value="49.000" />
+            </div>
+          </div>
+
+          <!-- Conditional Input: Mode 2 (Target Untung) -->
+          <div id="modeTargetInput" class="pt-2 border-t border-slate-100 hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold accent-text">Target Keuntungan Bersih</label>
+              <div class="inline-flex rounded-lg bg-purple-50 p-0.5 border border-purple-100">
+                <button id="targetTypeRp" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-md accent-bg text-white">Rp</button>
+                <button id="targetTypePct" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-md text-purple-800">%</button>
+              </div>
+            </div>
+            <div class="relative">
+              <span id="targetPrefix" class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-purple-700">Rp</span>
+              <input id="targetValue" type="text" inputmode="decimal" class="input-field input-with-prefix border-purple-300 text-base" value="12.000" />
+              <span id="targetSuffix" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-purple-700 hidden">%</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>Bulatkan harga ke atas:</span>
+              <select id="roundStep" class="border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold bg-white outline-none">
+                <option value="1">Tidak dibulatkan</option>
+                <option value="100">Rp100</option>
+                <option value="500" selected>Rp500</option>
+                <option value="1000">Rp1.000</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Potongan Marketplace Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800 mb-2">2. Potongan Marketplace & Affiliate</h2>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-preset="shopee" class="preset-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-purple-600 bg-purple-50 text-purple-900 transition">
+                Shopee
+              </button>
+              <button type="button" data-preset="tiktok" class="preset-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                TikTok Shop
+              </button>
+              <button type="button" data-preset="custom" class="preset-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+                Custom
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="adminPct" class="block text-xs font-semibold text-slate-600 mb-1">Admin / Komisi</label>
+              <div class="relative">
+                <input id="adminPct" type="number" step="0.1" min="0" max="90" class="input-field input-with-suffix" value="6.5" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="promoPct" class="block text-xs font-semibold text-slate-600 mb-1">Gratis Ongkir / Promo</label>
+              <div class="relative">
+                <input id="promoPct" type="number" step="0.1" min="0" max="90" class="input-field input-with-suffix" value="4.5" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="affiliatePct" class="block text-xs font-semibold text-slate-600 mb-1">Komisi Affiliate</label>
+              <div class="relative">
+                <input id="affiliatePct" type="number" step="0.1" min="0" max="90" class="input-field input-with-suffix" value="5" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="processFee" class="block text-xs font-semibold text-slate-600 mb-1">Biaya Proses Order</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="processFee" type="text" inputmode="numeric" class="input-field input-with-prefix" value="1.250" />
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 rounded-lg px-2.5 py-2 border border-slate-100">
+            Catatan: Angka preset adalah contoh estimasi umum. Silakan ubah sesuai kategori produk & program toko kamu.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Results -->
+      <section class="md:col-span-5 space-y-4">
+
+        <!-- Main Result Card -->
+        <div id="resultCard" class="rounded-2xl p-4 shadow-md text-white bg-emerald-600 transition-colors duration-200">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p id="resultEyebrow" class="text-[11px] font-semibold uppercase tracking-wide text-white/85">Estimasi Laba Bersih / pcs</p>
+              <div id="resultMain" class="text-3xl font-extrabold tracking-tight mt-0.5">Rp 0</div>
+            </div>
+            <span id="statusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm whitespace-nowrap">
+              Untung Aman
+            </span>
+          </div>
+
+          <div id="resultSubRow" class="mt-3 pt-3 border-t border-white/20 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="block text-white/75" id="subLabel1">Margin Bersih</span>
+              <span class="text-base font-bold" id="subValue1">0%</span>
+            </div>
+            <div>
+              <span class="block text-white/75" id="subLabel2">Dana Cair / pcs</span>
+              <span class="text-base font-bold" id="subValue2">Rp 0</span>
+            </div>
+          </div>
+
+          <p id="warningMessage" class="hidden mt-3 text-xs font-medium bg-black/20 rounded-xl px-3 py-2 leading-snug"></p>
+        </div>
+
+        <!-- Visual Breakdown Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Komposisi Harga Jual</h3>
+            <span id="totalPriceBadge" class="text-xs font-bold accent-text">Rp 0</span>
+          </div>
+
+          <div id="barTrack" class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-100">
+            <div id="barHpp" class="bg-slate-600 h-full transition-all duration-300" style="width: 50%"></div>
+            <div id="barPlatform" class="bg-amber-500 h-full transition-all duration-300" style="width: 20%"></div>
+            <div id="barExtra" class="bg-purple-500 h-full transition-all duration-300" style="width: 10%"></div>
+            <div id="barProfit" class="bg-emerald-500 h-full transition-all duration-300" style="width: 20%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-600 shrink-0"></span>
+              <span class="truncate">Modal: <strong id="legHpp" class="text-slate-800">0%</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 shrink-0"></span>
+              <span class="truncate">Platform: <strong id="legPlatform" class="text-slate-800">0%</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-purple-500 shrink-0"></span>
+              <span class="truncate">Pack/Iklan: <strong id="legExtra" class="text-slate-800">0%</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="legProfitDot" class="w-2.5 h-2.5 rounded-sm bg-emerald-500 shrink-0"></span>
+              <span class="truncate">Laba: <strong id="legProfit" class="text-slate-800">0%</strong></span>
+            </div>
+          </div>
+
+          <!-- Detailed Rows -->
+          <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Harga Jual</span>
+              <span id="detPrice" class="font-bold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Potongan Admin (<span id="detAdminPct">0</span>%)</span>
+              <span id="detAdminFee" class="font-medium text-rose-600">-Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Promo / Ongkir (<span id="detPromoPct">0</span>%)</span>
+              <span id="detPromoFee" class="font-medium text-rose-600">-Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Komisi Affiliate (<span id="detAffPct">0</span>%)</span>
+              <span id="detAffFee" class="font-medium text-rose-600">-Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Biaya Proses Order</span>
+              <span id="detProcessFee" class="font-medium text-rose-600">-Rp 0</span>
+            </div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-100">
+              <span class="text-slate-600 font-semibold">Dana Cair dari Marketplace</span>
+              <span id="detPayout" class="font-bold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Total HPP + Pack + Iklan</span>
+              <span id="detCost" class="font-medium text-rose-600">-Rp 0</span>
+            </div>
+            <div class="flex justify-between pt-1.5 border-t border-dashed border-slate-200 text-sm">
+              <span class="font-bold text-slate-800">Laba Bersih / pcs</span>
+              <span id="detProfit" class="font-extrabold text-emerald-600">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Target Penjualan / Bulan -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Simulasi Untung Harian</h3>
+            <span class="text-xs font-bold accent-text bg-purple-50 px-2.5 py-0.5 rounded-full">
+              <span id="qtyLabel">20</span> pcs / hari
+            </span>
+          </div>
+          <input id="qtySlider" type="range" min="1" max="200" value="20" class="w-full" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+              <span class="block text-[10px] font-semibold text-slate-500 uppercase">Laba / Hari</span>
+              <span id="simDailyProfit" class="text-sm font-extrabold text-slate-800">Rp 0</span>
+            </div>
+            <div class="bg-purple-50 rounded-xl p-2.5 border border-purple-100">
+              <span class="block text-[10px] font-semibold text-purple-700 uppercase">Laba / 30 Hari</span>
+              <span id="simMonthlyProfit" class="text-sm font-extrabold accent-text">Rp 0</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Omzet kotor / 30 hari: <strong id="simMonthlyRevenue" class="text-slate-700">Rp 0</strong>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnCopy" type="button" class="py-3 px-3 rounded-xl text-xs font-bold bg-white border border-purple-200 accent-text hover:bg-purple-50 active:scale-95 transition flex items-center justify-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Salin Hasil
+          </button>
+          <button id="btnSave" type="button" class="py-3 px-3 rounded-xl text-xs font-bold accent-bg hover:opacity-95 active:scale-95 transition text-white flex items-center justify-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Simpan Produk
+          </button>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Riwayat Tersimpan -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800">Daftar Produk Tersimpan</h2>
+          <p class="text-[11px] text-slate-500">Tap item untuk memuat kembali perhitungannya</p>
+        </div>
+        <button id="btnClearHistory" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline hidden shrink-0">
+          Hapus Semua
+        </button>
+      </div>
+
+      <!-- Export & Import Backup Controls -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btnExportJson" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 active:scale-95 transition flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+        <button id="btnExportCsv" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="16" y2="17"></line>
+          </svg>
+          <span>Export CSV</span>
+        </button>
+        <button id="btnImportJson" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 active:scale-95 transition flex items-center justify-center gap-1">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Import JSON</span>
+        </button>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+
+      <div id="historyList" class="space-y-2">
+        <p class="text-xs text-slate-400 text-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+          Belum ada produk disimpan. Tekan "Simpan Produk" untuk membandingkan harga jual.
+        </p>
+      </div>
+    </section>
+
+    <!-- Catatan Penting Pengguna -->
+    <section class="bg-purple-50/80 rounded-2xl p-4 border border-purple-200/80 space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg accent-bg text-white flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </span>
+        <h2 class="text-xs font-bold text-purple-950 uppercase tracking-wide">Catatan Penting Penggunaan</h2>
+      </div>
+      <ul class="text-[11px] text-purple-900/85 space-y-1.5 leading-relaxed list-disc pl-5">
+        <li><strong>Angka preset bersifat estimasi:</strong> Persentase potongan Shopee &amp; TikTok Shop di dalam aplikasi adalah contoh umum dan dapat berubah mengikuti kebijakan platform. Silakan ubah sesuai kategori produk &amp; program toko kamu.</li>
+        <li><strong>Penyimpanan data lokal &amp; privat:</strong> Daftar produk tersimpan langsung di browser/HP masing-masing pengguna (tidak dikirim ke server mana pun).</li>
+        <li><strong>Cadangkan data secara berkala:</strong> Sebelum ganti HP atau menghapus riwayat browser, klik <strong>Export JSON</strong> untuk menyimpan file cadangan agar bisa dimuat kembali lewat <strong>Import JSON</strong>. Gunakan <strong>Export CSV</strong> jika ingin membuka rekap di Excel atau Google Sheets.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Brand Footer Watermark -->
+  <footer class="max-w-3xl mx-auto px-4 mt-6 mb-2 text-center">
+    <p class="text-[11px] text-purple-900/50 font-medium tracking-wide">
+      Kalkulator HPP &amp; Margin • <span class="font-bold lowercase">fafishop</span>
+    </p>
+  </footer>
+
+  <!-- Fixed Subtle Watermark -->
+  <div class="fixed bottom-2.5 right-3 z-20 pointer-events-none select-none">
+    <span class="text-[11px] font-bold tracking-wider lowercase text-purple-900/35 bg-white/70 backdrop-blur-[2px] px-2 py-0.5 rounded-full border border-purple-200/50 shadow-sm">
+      fafishop
+    </span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastText" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kalkulator_hpp_margin_saved_v1';
+
+      const PRESETS = {
+        shopee: { admin: 6.5, promo: 4.5, affiliate: 5, processFee: 1250 },
+        tiktok: { admin: 6.0, promo: 5.0, affiliate: 5, processFee: 0 },
+        custom: null
+      };
+
+      let state = {
+        mode: 'profit', // 'profit' | 'target'
+        targetType: 'rp', // 'rp' | 'pct'
+        preset: 'shopee',
+        history: []
+      };
+
+      let lastCalc = null;
+      let toastTimer = null;
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        tabProfit: $('tabProfit'),
+        tabTarget: $('tabTarget'),
+        modeProfitInput: $('modeProfitInput'),
+        modeTargetInput: $('modeTargetInput'),
+        targetTypeRp: $('targetTypeRp'),
+        targetTypePct: $('targetTypePct'),
+        targetPrefix: $('targetPrefix'),
+        targetSuffix: $('targetSuffix'),
+        targetValue: $('targetValue'),
+        roundStep: $('roundStep'),
+        productName: $('productName'),
+        hpp: $('hpp'),
+        packingCost: $('packingCost'),
+        adsCost: $('adsCost'),
+        sellingPrice: $('sellingPrice'),
+        adminPct: $('adminPct'),
+        promoPct: $('promoPct'),
+        affiliatePct: $('affiliatePct'),
+        processFee: $('processFee'),
+        qtySlider: $('qtySlider'),
+        qtyLabel: $('qtyLabel'),
+        btnReset: $('btnReset'),
+        btnCopy: $('btnCopy'),
+        btnSave: $('btnSave'),
+        btnClearHistory: $('btnClearHistory'),
+        btnExportJson: $('btnExportJson'),
+        btnExportCsv: $('btnExportCsv'),
+        btnImportJson: $('btnImportJson'),
+        importFileInput: $('importFileInput'),
+        historyList: $('historyList'),
+        resultCard: $('resultCard'),
+        resultEyebrow: $('resultEyebrow'),
+        resultMain: $('resultMain'),
+        statusBadge: $('statusBadge'),
+        subLabel1: $('subLabel1'),
+        subValue1: $('subValue1'),
+        subLabel2: $('subLabel2'),
+        subValue2: $('subValue2'),
+        warningMessage: $('warningMessage'),
+        totalPriceBadge: $('totalPriceBadge'),
+        barHpp: $('barHpp'),
+        barPlatform: $('barPlatform'),
+        barExtra: $('barExtra'),
+        barProfit: $('barProfit'),
+        legHpp: $('legHpp'),
+        legPlatform: $('legPlatform'),
+        legExtra: $('legExtra'),
+        legProfit: $('legProfit'),
+        legProfitDot: $('legProfitDot'),
+        detPrice: $('detPrice'),
+        detAdminPct: $('detAdminPct'),
+        detAdminFee: $('detAdminFee'),
+        detPromoPct: $('detPromoPct'),
+        detPromoFee: $('detPromoFee'),
+        detAffPct: $('detAffPct'),
+        detAffFee: $('detAffFee'),
+        detProcessFee: $('detProcessFee'),
+        detPayout: $('detPayout'),
+        detCost: $('detCost'),
+        detProfit: $('detProfit'),
+        simDailyProfit: $('simDailyProfit'),
+        simMonthlyProfit: $('simMonthlyProfit'),
+        simMonthlyRevenue: $('simMonthlyRevenue'),
+        toast: $('toast'),
+        toastText: $('toastText')
+      };
+
+      function showToast(msg) {
+        if (toastTimer) clearTimeout(toastTimer);
+        els.toastText.textContent = msg;
+        els.toast.classList.remove('hidden');
+        els.toast.classList.remove('toast-enter');
+        void els.toast.offsetWidth;
+        els.toast.classList.add('toast-enter');
+        toastTimer = setTimeout(() => {
+          els.toast.classList.add('hidden');
+        }, 2200);
+      }
+
+      function parseRupiah(val) {
+        if (!val) return 0;
+        const cleaned = String(val).replace(/[^\d]/g, '');
+        return cleaned ? parseInt(cleaned, 10) : 0;
+      }
+
+      function parseDecimal(val) {
+        if (!val) return 0;
+        const normalized = String(val).replace(',', '.').replace(/[^\d.]/g, '');
+        const num = parseFloat(normalized);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function formatNumberID(num) {
+        const rounded = Math.round(num);
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatRp(num) {
+        const sign = num < 0 ? '-' : '';
+        return sign + 'Rp ' + formatNumberID(Math.abs(num));
+      }
+
+      function formatPct(num) {
+        if (!Number.isFinite(num)) return '0%';
+        return (Math.round(num * 10) / 10).toString().replace('.', ',') + '%';
+      }
+
+      function attachRupiahFormatter(input) {
+        input.addEventListener('input', () => {
+          const digits = input.value.replace(/[^\d]/g, '');
+          input.value = digits ? formatNumberID(parseInt(digits, 10)) : '';
+          calculate();
+        });
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.history = parsed;
+          }
+        } catch (e) {
+          state.history = [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+        } catch (e) {
+          // Ignore storage error in restricted preview
+        }
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const isProfit = mode === 'profit';
+        els.tabProfit.className = isProfit
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition accent-bg text-white shadow-sm'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-purple-900/70 hover:bg-purple-50';
+        els.tabTarget.className = !isProfit
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition accent-bg text-white shadow-sm'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-purple-900/70 hover:bg-purple-50';
+
+        els.modeProfitInput.classList.toggle('hidden', !isProfit);
+        els.modeTargetInput.classList.toggle('hidden', isProfit);
+        calculate();
+      }
+
+      function setTargetType(type) {
+        state.targetType = type;
+        const isRp = type === 'rp';
+        els.targetTypeRp.className = isRp
+          ? 'text-[11px] font-bold px-2.5 py-1 rounded-md accent-bg text-white'
+          : 'text-[11px] font-bold px-2.5 py-1 rounded-md text-purple-800';
+        els.targetTypePct.className = !isRp
+          ? 'text-[11px] font-bold px-2.5 py-1 rounded-md accent-bg text-white'
+          : 'text-[11px] font-bold px-2.5 py-1 rounded-md text-purple-800';
+
+        els.targetPrefix.classList.toggle('hidden', !isRp);
+        els.targetSuffix.classList.toggle('hidden', isRp);
+        if (isRp) {
+          els.targetValue.classList.add('input-with-prefix');
+          els.targetValue.classList.remove('input-with-suffix');
+          els.targetValue.value = '12.000';
+        } else {
+          els.targetValue.classList.remove('input-with-prefix');
+          els.targetValue.classList.add('input-with-suffix');
+          els.targetValue.value = '25';
+        }
+        calculate();
+      }
+
+      function updatePresetButtons() {
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const isActive = btn.dataset.preset === state.preset;
+          btn.className = isActive
+            ? 'preset-btn py-2 px-2 rounded-xl text-xs font-bold border-2 border-purple-600 bg-purple-50 text-purple-900 transition'
+            : 'preset-btn py-2 px-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition';
+        });
+      }
+
+      function applyPreset(name) {
+        state.preset = name;
+        const data = PRESETS[name];
+        if (data) {
+          els.adminPct.value = data.admin;
+          els.promoPct.value = data.promo;
+          els.affiliatePct.value = data.affiliate;
+          els.processFee.value = formatNumberID(data.processFee);
+        }
+        updatePresetButtons();
+        calculate();
+      }
+
+      function calculate() {
+        const hpp = parseRupiah(els.hpp.value);
+        const packing = parseRupiah(els.packingCost.value);
+        const ads = parseRupiah(els.adsCost.value);
+        const extraCost = packing + ads;
+        const totalCost = hpp + extraCost;
+
+        const adminPct = Math.max(0, Math.min(95, parseDecimal(els.adminPct.value)));
+        const promoPct = Math.max(0, Math.min(95, parseDecimal(els.promoPct.value)));
+        const affPct = Math.max(0, Math.min(95, parseDecimal(els.affiliatePct.value)));
+        const processFee = parseRupiah(els.processFee.value);
+        const totalPctDecimal = (adminPct + promoPct + affPct) / 100;
+
+        let sellingPrice = 0;
+        let warning = '';
+
+        if (state.mode === 'profit') {
+          sellingPrice = parseRupiah(els.sellingPrice.value);
+        } else {
+          const step = parseInt(els.roundStep.value, 10) || 1;
+          if (state.targetType === 'rp') {
+            const targetRp = parseRupiah(els.targetValue.value);
+            const denom = 1 - totalPctDecimal;
+            if (denom <= 0.01) {
+              warning = 'Total persentase potongan sudah mencapai 100% atau lebih. Kurangi persentase potongan terlebih dahulu.';
+              sellingPrice = 0;
+            } else {
+              const rawPrice = (totalCost + processFee + targetRp) / denom;
+              sellingPrice = step > 1 ? Math.ceil(rawPrice / step) * step : Math.round(rawPrice);
+            }
+          } else {
+            const targetPct = parseDecimal(els.targetValue.value) / 100;
+            const denom = 1 - totalPctDecimal - targetPct;
+            if (denom <= 0.01) {
+              warning = 'Gabungan potongan marketplace + target margin terlalu tinggi (≥ 100%). Turunkan target margin %.';
+              sellingPrice = 0;
+            } else {
+              const rawPrice = (totalCost + processFee) / denom;
+              sellingPrice = step > 1 ? Math.ceil(rawPrice / step) * step : Math.round(rawPrice);
+            }
+          }
+        }
+
+        const adminFee = Math.round(sellingPrice * (adminPct / 100));
+        const promoFee = Math.round(sellingPrice * (promoPct / 100));
+        const affFee = Math.round(sellingPrice * (affPct / 100));
+        const totalPlatformFee = adminFee + promoFee + affFee + processFee;
+        const payout = sellingPrice - totalPlatformFee;
+        const profit = payout - totalCost;
+        const marginPct = sellingPrice > 0 ? (profit / sellingPrice) * 100 : 0;
+
+        // Status Card Styling
+        els.warningMessage.classList.toggle('hidden', !warning);
+        els.warningMessage.textContent = warning;
+
+        let cardColor = 'bg-emerald-600';
+        let badgeText = 'Untung Aman';
+        let profitTextClass = 'text-emerald-600';
+        let profitBarClass = 'bg-emerald-500';
+
+        if (warning || sellingPrice <= 0) {
+          cardColor = 'bg-slate-600';
+          badgeText = 'Cek Input';
+          profitTextClass = 'text-slate-600';
+          profitBarClass = 'bg-slate-400';
+        } else if (profit < 0) {
+          cardColor = 'bg-rose-600';
+          badgeText = 'Rugi / Tekor';
+          profitTextClass = 'text-rose-600';
+          profitBarClass = 'bg-rose-500';
+        } else if (marginPct < 10) {
+          cardColor = 'bg-amber-500';
+          badgeText = 'Margin Tipis';
+          profitTextClass = 'text-amber-600';
+          profitBarClass = 'bg-amber-400';
+        } else if (marginPct >= 25) {
+          badgeText = 'Margin Bagus';
+        }
+
+        els.resultCard.className = `rounded-2xl p-4 shadow-md text-white transition-colors duration-200 ${cardColor}`;
+        els.statusBadge.textContent = badgeText;
+
+        if (state.mode === 'profit') {
+          els.resultEyebrow.textContent = 'Estimasi Laba Bersih / pcs';
+          els.resultMain.textContent = formatRp(profit);
+          els.subLabel1.textContent = 'Margin Bersih';
+          els.subValue1.textContent = formatPct(marginPct);
+          els.subLabel2.textContent = 'Dana Cair / pcs';
+          els.subValue2.textContent = formatRp(payout);
+        } else {
+          els.resultEyebrow.textContent = 'Rekomendasi Harga Jual / pcs';
+          els.resultMain.textContent = formatRp(sellingPrice);
+          els.subLabel1.textContent = 'Laba Bersih';
+          els.subValue1.textContent = formatRp(profit);
+          els.subLabel2.textContent = 'Margin Aktual';
+          els.subValue2.textContent = formatPct(marginPct);
+        }
+
+        // Breakdown Detail
+        els.totalPriceBadge.textContent = formatRp(sellingPrice);
+        els.detPrice.textContent = formatRp(sellingPrice);
+        els.detAdminPct.textContent = String(adminPct).replace('.', ',');
+        els.detAdminFee.textContent = '-' + formatRp(adminFee);
+        els.detPromoPct.textContent = String(promoPct).replace('.', ',');
+        els.detPromoFee.textContent = '-' + formatRp(promoFee);
+        els.detAffPct.textContent = String(affPct).replace('.', ',');
+        els.detAffFee.textContent = '-' + formatRp(affFee);
+        els.detProcessFee.textContent = '-' + formatRp(processFee);
+        els.detPayout.textContent = formatRp(payout);
+        els.detCost.textContent = '-' + formatRp(totalCost);
+        els.detProfit.textContent = formatRp(profit);
+        els.detProfit.className = `font-extrabold ${profitTextClass}`;
+
+        // Bar visual
+        const safeTotal = sellingPrice > 0 ? sellingPrice : 1;
+        const pHpp = Math.max(0, (hpp / safeTotal) * 100);
+        const pPlatform = Math.max(0, (totalPlatformFee / safeTotal) * 100);
+        const pExtra = Math.max(0, (extraCost / safeTotal) * 100);
+        const pProfit = Math.max(0, (profit / safeTotal) * 100);
+        const barSum = pHpp + pPlatform + pExtra + pProfit || 1;
+
+        els.barHpp.style.width = (pHpp / barSum * 100).toFixed(1) + '%';
+        els.barPlatform.style.width = (pPlatform / barSum * 100).toFixed(1) + '%';
+        els.barExtra.style.width = (pExtra / barSum * 100).toFixed(1) + '%';
+        els.barProfit.style.width = (pProfit / barSum * 100).toFixed(1) + '%';
+        els.barProfit.className = `${profitBarClass} h-full transition-all duration-300`;
+        els.legProfitDot.className = `w-2.5 h-2.5 rounded-sm shrink-0 ${profitBarClass}`;
+
+        els.legHpp.textContent = sellingPrice > 0 ? formatPct((hpp / safeTotal) * 100) : '0%';
+        els.legPlatform.textContent = sellingPrice > 0 ? formatPct((totalPlatformFee / safeTotal) * 100) : '0%';
+        els.legExtra.textContent = sellingPrice > 0 ? formatPct((extraCost / safeTotal) * 100) : '0%';
+        els.legProfit.textContent = sellingPrice > 0 ? formatPct(marginPct) : '0%';
+
+        // Simulation
+        const qty = parseInt(els.qtySlider.value, 10) || 1;
+        els.qtyLabel.textContent = qty;
+        const dailyProfit = profit * qty;
+        const monthlyProfit = dailyProfit * 30;
+        const monthlyRevenue = sellingPrice * qty * 30;
+
+        els.simDailyProfit.textContent = formatRp(dailyProfit);
+        els.simDailyProfit.className = `text-sm font-extrabold ${profit < 0 ? 'text-rose-600' : 'text-slate-800'}`;
+        els.simMonthlyProfit.textContent = formatRp(monthlyProfit);
+        els.simMonthlyProfit.className = `text-sm font-extrabold ${profit < 0 ? 'text-rose-600' : 'accent-text'}`;
+        els.simMonthlyRevenue.textContent = formatRp(monthlyRevenue);
+
+        lastCalc = {
+          name: (els.productName.value || 'Produk Tanpa Nama').trim(),
+          hpp,
+          packing,
+          ads,
+          adminPct,
+          promoPct,
+          affPct,
+          processFee,
+          sellingPrice,
+          payout,
+          totalPlatformFee,
+          profit,
+          marginPct,
+          preset: state.preset,
+          mode: state.mode
+        };
+      }
+
+      function renderHistory() {
+        els.btnClearHistory.classList.toggle('hidden', state.history.length === 0);
+        if (state.history.length === 0) {
+          els.historyList.innerHTML = `
+            <p class="text-xs text-slate-400 text-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+              Belum ada produk disimpan. Tekan "Simpan Produk" untuk membandingkan harga jual.
+            </p>`;
+          return;
+        }
+
+        els.historyList.innerHTML = state.history.map((item) => {
+          const isLoss = item.profit < 0;
+          const badgeClass = isLoss
+            ? 'bg-rose-50 text-rose-700 border-rose-200'
+            : item.marginPct < 10
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          return `
+            <div class="history-item flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 hover:border-purple-300 hover:bg-purple-50/40 transition cursor-pointer" data-id="${item.id}">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.name)}</p>
+                  <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${escapeHtml(item.preset)}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Modal ${formatRp(item.hpp + item.packing + item.ads)} • Jual <strong class="text-slate-700">${formatRp(item.sellingPrice)}</strong>
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right">
+                  <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-lg border ${badgeClass}">
+                    ${formatRp(item.profit)}
+                  </span>
+                  <span class="block text-[10px] text-slate-400 mt-0.5">${formatPct(item.marginPct)}</span>
+                </div>
+                <button type="button" class="delete-item-btn p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50" data-delete-id="${item.id}" aria-label="Hapus">
+                  <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 6L6 18M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[m]);
+      }
+
+      function copySummary() {
+        if (!lastCalc) return;
+        const text = [
+          `📊 Ringkasan HPP & Margin — ${lastCalc.name}`,
+          `Platform: ${lastCalc.preset.toUpperCase()}`,
+          `• Modal Produk: ${formatRp(lastCalc.hpp)}`,
+          `• Packing + Iklan: ${formatRp(lastCalc.packing + lastCalc.ads)}`,
+          `• Harga Jual: ${formatRp(lastCalc.sellingPrice)}`,
+          `• Total Potongan Platform: -${formatRp(lastCalc.totalPlatformFee)}`,
+          `• Dana Cair: ${formatRp(lastCalc.payout)}`,
+          `• Laba Bersih / pcs: ${formatRp(lastCalc.profit)} (${formatPct(lastCalc.marginPct)})`,
+          `• Est. Laba 30 hari (${els.qtySlider.value} pcs/hari): ${els.simMonthlyProfit.textContent}`,
+          `— Dihitung dengan Kalkulator HPP fafishop`
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Ringkasan berhasil disalin!'))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Ringkasan berhasil disalin!');
+        } catch (e) {
+          showToast('Gagal menyalin teks.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function saveCurrentProduct() {
+        if (!lastCalc || lastCalc.sellingPrice <= 0) {
+          showToast('Perbaiki input terlebih dahulu.');
+          return;
+        }
+        const entry = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5) }, lastCalc);
+        state.history.unshift(entry);
+        if (state.history.length > 50) state.history.pop();
+        saveHistory();
+        renderHistory();
+        showToast('Produk disimpan ke daftar!');
+      }
+
+      function downloadBlob(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function getDateStamp() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function exportJsonBackup() {
+        if (state.history.length === 0) {
+          showToast('Belum ada produk untuk di-export.');
+          return;
+        }
+        const payload = {
+          app: 'kalkulator-hpp-margin-fafishop',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          items: state.history
+        };
+        downloadBlob(
+          JSON.stringify(payload, null, 2),
+          `backup-hpp-fafishop-${getDateStamp()}.json`,
+          'application/json'
+        );
+        showToast(`Backup JSON diunduh (${state.history.length} produk).`);
+      }
+
+      function csvCell(val) {
+        const str = String(val ?? '');
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+
+      function exportCsvBackup() {
+        if (state.history.length === 0) {
+          showToast('Belum ada produk untuk di-export.');
+          return;
+        }
+        const headers = [
+          'Nama Produk',
+          'Platform',
+          'Modal Produk (HPP)',
+          'Biaya Packing',
+          'Biaya Iklan',
+          'Harga Jual',
+          'Admin (%)',
+          'Promo (%)',
+          'Affiliate (%)',
+          'Biaya Proses',
+          'Total Potongan Platform',
+          'Dana Cair',
+          'Laba Bersih / pcs',
+          'Margin (%)'
+        ];
+        const rows = state.history.map((item) => [
+          csvCell(item.name),
+          csvCell(String(item.preset || 'custom').toUpperCase()),
+          item.hpp || 0,
+          item.packing || 0,
+          item.ads || 0,
+          item.sellingPrice || 0,
+          item.adminPct || 0,
+          item.promoPct || 0,
+          item.affPct || 0,
+          item.processFee || 0,
+          item.totalPlatformFee || 0,
+          item.payout || 0,
+          item.profit || 0,
+          Number.isFinite(item.marginPct) ? (Math.round(item.marginPct * 10) / 10) : 0
+        ].join(','));
+
+        const csvContent = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
+        downloadBlob(
+          csvContent,
+          `daftar-produk-hpp-fafishop-${getDateStamp()}.csv`,
+          'text/csv;charset=utf-8;'
+        );
+        showToast(`File CSV diunduh (${state.history.length} produk).`);
+      }
+
+      function normalizeImportedItem(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const hpp = Number(raw.hpp) || 0;
+        const packing = Number(raw.packing) || 0;
+        const ads = Number(raw.ads) || 0;
+        const adminPct = Number(raw.adminPct) || 0;
+        const promoPct = Number(raw.promoPct) || 0;
+        const affPct = Number(raw.affPct) || 0;
+        const processFee = Number(raw.processFee) || 0;
+        const sellingPrice = Number(raw.sellingPrice) || 0;
+        if (sellingPrice <= 0 && hpp <= 0) return null;
+
+        const adminFee = Math.round(sellingPrice * (adminPct / 100));
+        const promoFee = Math.round(sellingPrice * (promoPct / 100));
+        const affFee = Math.round(sellingPrice * (affPct / 100));
+        const totalPlatformFee = Number.isFinite(Number(raw.totalPlatformFee))
+          ? Number(raw.totalPlatformFee)
+          : (adminFee + promoFee + affFee + processFee);
+        const payout = Number.isFinite(Number(raw.payout))
+          ? Number(raw.payout)
+          : (sellingPrice - totalPlatformFee);
+        const profit = Number.isFinite(Number(raw.profit))
+          ? Number(raw.profit)
+          : (payout - (hpp + packing + ads));
+        const marginPct = Number.isFinite(Number(raw.marginPct))
+          ? Number(raw.marginPct)
+          : (sellingPrice > 0 ? (profit / sellingPrice) * 100 : 0);
+
+        return {
+          id: raw.id ? String(raw.id) : (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+          name: String(raw.name || 'Produk Tanpa Nama').trim(),
+          hpp,
+          packing,
+          ads,
+          adminPct,
+          promoPct,
+          affPct,
+          processFee,
+          sellingPrice,
+          payout,
+          totalPlatformFee,
+          profit,
+          marginPct,
+          preset: ['shopee', 'tiktok', 'custom'].includes(raw.preset) ? raw.preset : 'custom',
+          mode: raw.mode === 'target' ? 'target' : 'profit'
+        };
+      }
+
+      function handleImportFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+            if (!list) {
+              showToast('Format file backup JSON tidak valid.');
+              return;
+            }
+            const validItems = list.map(normalizeImportedItem).filter(Boolean);
+            if (validItems.length === 0) {
+              showToast('Tidak ada data produk valid di file.');
+              return;
+            }
+            const existingIds = new Set(state.history.map((item) => item.id));
+            let added = 0;
+            validItems.forEach((item) => {
+              if (!existingIds.has(item.id)) {
+                state.history.push(item);
+                existingIds.add(item.id);
+                added += 1;
+              }
+            });
+            if (added === 0) {
+              showToast('Semua produk di file sudah ada di daftar.');
+            } else {
+              if (state.history.length > 50) state.history = state.history.slice(0, 50);
+              saveHistory();
+              renderHistory();
+              showToast(`${added} produk berhasil di-import!`);
+            }
+          } catch (e) {
+            showToast('Gagal membaca file JSON.');
+          } finally {
+            els.importFileInput.value = '';
+          }
+        };
+        reader.onerror = () => {
+          showToast('Gagal membuka file.');
+          els.importFileInput.value = '';
+        };
+        reader.readAsText(file);
+      }
+
+      function resetForm() {
+        els.productName.value = 'Hijab Instan Premium';
+        els.hpp.value = '25.000';
+        els.packingCost.value = '1.500';
+        els.adsCost.value = '2.000';
+        els.sellingPrice.value = '49.000';
+        els.qtySlider.value = '20';
+        setMode('profit');
+        setTargetType('rp');
+        applyPreset('shopee');
+        showToast('Input direset ke contoh awal.');
+      }
+
+      // Wire events
+      els.tabProfit.addEventListener('click', () => setMode('profit'));
+      els.tabTarget.addEventListener('click', () => setMode('target'));
+      els.targetTypeRp.addEventListener('click', () => setTargetType('rp'));
+      els.targetTypePct.addEventListener('click', () => setTargetType('pct'));
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      [els.hpp, els.packingCost, els.adsCost, els.sellingPrice, els.processFee].forEach(attachRupiahFormatter);
+
+      els.targetValue.addEventListener('input', () => {
+        if (state.targetType === 'rp') {
+          const digits = els.targetValue.value.replace(/[^\d]/g, '');
+          els.targetValue.value = digits ? formatNumberID(parseInt(digits, 10)) : '';
+        }
+        calculate();
+      });
+
+      [els.adminPct, els.promoPct, els.affiliatePct].forEach((input) => {
+        input.addEventListener('input', () => {
+          state.preset = 'custom';
+          updatePresetButtons();
+          calculate();
+        });
+      });
+
+      els.processFee.addEventListener('input', () => {
+        state.preset = 'custom';
+        updatePresetButtons();
+      });
+
+      els.roundStep.addEventListener('change', calculate);
+      els.qtySlider.addEventListener('input', calculate);
+      els.btnCopy.addEventListener('click', copySummary);
+      els.btnSave.addEventListener('click', saveCurrentProduct);
+      els.btnReset.addEventListener('click', resetForm);
+      els.btnExportJson.addEventListener('click', exportJsonBackup);
+      els.btnExportCsv.addEventListener('click', exportCsvBackup);
+      els.btnImportJson.addEventListener('click', () => els.importFileInput.click());
+      els.importFileInput.addEventListener('change', handleImportFile);
+
+      els.btnClearHistory.addEventListener('click', () => {
+        state.history = [];
+        saveHistory();
+        renderHistory();
+        showToast('Semua daftar dihapus.');
+      });
+
+      els.historyList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.delete-item-btn');
+        if (delBtn) {
+          e.stopPropagation();
+          const id = delBtn.dataset.deleteId;
+          state.history = state.history.filter((x) => x.id !== id);
+          saveHistory();
+          renderHistory();
+          return;
+        }
+        const card = e.target.closest('.history-item');
+        if (card) {
+          const id = card.dataset.id;
+          const item = state.history.find((x) => x.id === id);
+          if (item) {
+            els.productName.value = item.name;
+            els.hpp.value = formatNumberID(item.hpp);
+            els.packingCost.value = formatNumberID(item.packing);
+            els.adsCost.value = formatNumberID(item.ads);
+            els.sellingPrice.value = formatNumberID(item.sellingPrice);
+            els.adminPct.value = item.adminPct;
+            els.promoPct.value = item.promoPct;
+            els.affiliatePct.value = item.affPct;
+            els.processFee.value = formatNumberID(item.processFee);
+            state.preset = item.preset || 'custom';
+            updatePresetButtons();
+            setMode('profit');
+            showToast(`Memuat "${item.name}"`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      });
+
+      // Init
+      loadHistory();
+      renderHistory();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
