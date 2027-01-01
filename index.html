@@ -465,6 +465,182 @@
       </div>
     </section>
 
+    <!-- Toolkit Pro Seller (Khusus Lisensi Berbayar) -->
+    <section id="proToolkitSection" class="bg-white rounded-2xl p-4 shadow-sm border border-purple-200 space-y-3.5">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span>4. Toolkit Pro Seller</span>
+            <span class="lock-icon text-[11px]">🔒</span>
+          </h2>
+          <p class="text-[11px] text-slate-500">6 alat lengkap bantu hitung promo, konten, rekap &amp; chat pembeli</p>
+        </div>
+        <span class="text-[10px] font-extrabold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full shrink-0">PRO</span>
+      </div>
+
+      <!-- 6 Tab Selector -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+        <button type="button" data-pro-tab="promo" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold accent-bg text-white transition">Diskon &amp; Voucher</button>
+        <button type="button" data-pro-tab="compare" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition">Shopee vs TikTok</button>
+        <button type="button" data-pro-tab="bep" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition">BEP Balik Modal</button>
+        <button type="button" data-pro-tab="script" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition">Skrip Video</button>
+        <button type="button" data-pro-tab="ledger" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition">Rekap Order</button>
+        <button type="button" data-pro-tab="chat" class="pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition">Balasan Chat CS</button>
+      </div>
+
+      <!-- Locked Overlay (shown in Trial mode) -->
+      <div id="proLockedOverlay" class="rounded-2xl p-5 text-center bg-purple-50 border border-purple-200 space-y-3">
+        <div class="w-11 h-11 rounded-full bg-amber-100 border border-amber-200 text-amber-800 flex items-center justify-center mx-auto text-lg">🔒</div>
+        <div>
+          <p class="text-sm font-extrabold text-purple-950">Fitur Khusus Pengguna Berbayar</p>
+          <p class="text-[11px] text-purple-900/80 leading-relaxed mt-1">
+            Buka semua 6 alat <strong>Toolkit Pro Seller</strong> (Diskon/Flash Sale, Perbandingan Shopee vs TikTok, BEP Balik Modal, Generator Skrip Video, Rekap Order Harian &amp; Template Balasan Chat CS) dengan mengaktifkan kode token lisensi penuh.
+          </p>
+        </div>
+        <button type="button" id="btnUnlockPro" class="px-5 py-2.5 rounded-xl text-xs font-extrabold accent-bg text-white hover:opacity-95 active:scale-95 transition shadow-sm">
+          Aktifkan Token / Beli Akses Penuh
+        </button>
+      </div>
+
+      <!-- Unlocked Pro Panels -->
+      <div id="proUnlockedContent" class="hidden pt-1 space-y-3">
+
+        <!-- Panel 1: Diskon, Voucher & Flash Sale -->
+        <div id="proPanel-promo" class="pro-panel space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="promoDiscPct" class="block text-xs font-semibold text-slate-600 mb-1">Diskon / Flash Sale (%)</label>
+              <div class="relative">
+                <input id="promoDiscPct" type="number" min="0" max="90" step="0.5" value="15" class="input-field input-with-suffix text-sm" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="promoVoucherRp" class="block text-xs font-semibold text-slate-600 mb-1">Voucher Toko (Rp)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="promoVoucherRp" type="text" inputmode="numeric" value="2.000" class="input-field input-with-prefix text-sm" />
+              </div>
+            </div>
+          </div>
+          <div id="promoResultBox" class="rounded-xl p-3.5 border space-y-1.5 text-xs bg-emerald-50 border-emerald-200 text-emerald-900">
+            <div class="flex justify-between"><span>Harga Setelah Promo</span><strong id="promoFinalPrice">Rp 0</strong></div>
+            <div class="flex justify-between"><span>Laba Bersih Setelah Promo</span><strong id="promoNetProfit" class="text-sm">Rp 0</strong></div>
+            <div class="flex justify-between"><span>Margin Setelah Promo</span><strong id="promoMarginPct">0%</strong></div>
+            <div class="flex justify-between pt-1.5 border-t border-black/10"><span>Batas Diskon Maksimal (BEP)</span><strong id="promoMaxDisc">0%</strong></div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Shopee vs TikTok Comparison -->
+        <div id="proPanel-compare" class="pro-panel hidden space-y-2.5">
+          <p class="text-[11px] text-slate-500">Perbandingan otomatis menggunakan Modal, Packing, Iklan &amp; Harga Jual dari kalkulator di atas:</p>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl border border-orange-200 bg-orange-50/60 p-3 space-y-1.5">
+              <p class="font-extrabold text-orange-800">Shopee</p>
+              <p class="text-[10px] text-slate-500">Admin 6,5% • Promo 4,5% • Aff 5% • Proses Rp1.250</p>
+              <div class="pt-1 border-t border-orange-200/70 space-y-1">
+                <div class="flex justify-between"><span>Potongan</span><strong id="cmpShopeeFee">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Dana Cair</span><strong id="cmpShopeePayout">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Laba</span><strong id="cmpShopeeProfit" class="text-emerald-700">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Margin</span><strong id="cmpShopeeMargin">0%</strong></div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-300 bg-slate-50 p-3 space-y-1.5">
+              <p class="font-extrabold text-slate-900">TikTok Shop</p>
+              <p class="text-[10px] text-slate-500">Admin 6% • Promo 5% • Aff 5% • Proses Rp0</p>
+              <div class="pt-1 border-t border-slate-200 space-y-1">
+                <div class="flex justify-between"><span>Potongan</span><strong id="cmpTiktokFee">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Dana Cair</span><strong id="cmpTiktokPayout">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Laba</span><strong id="cmpTiktokProfit" class="text-emerald-700">Rp 0</strong></div>
+                <div class="flex justify-between"><span>Margin</span><strong id="cmpTiktokMargin">0%</strong></div>
+              </div>
+            </div>
+          </div>
+          <p id="cmpWinnerText" class="text-[11px] font-bold text-center text-purple-900 bg-purple-50 border border-purple-100 rounded-xl py-2 px-3"></p>
+        </div>
+
+        <!-- Panel 3: BEP / Balik Modal -->
+        <div id="proPanel-bep" class="pro-panel hidden space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="bepCapital" class="block text-xs font-semibold text-slate-600 mb-1">Modal Stok / Kulakan (Rp)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="bepCapital" type="text" inputmode="numeric" value="1.000.000" class="input-field input-with-prefix text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="bepAdsBudget" class="block text-xs font-semibold text-slate-600 mb-1">Budget Iklan Total (Rp)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="bepAdsBudget" type="text" inputmode="numeric" value="200.000" class="input-field input-with-prefix text-sm" />
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-purple-50/70 border border-purple-200 p-3.5 text-xs space-y-1.5">
+            <div class="flex justify-between"><span>Total Modal yang Harus Kembali</span><strong id="bepTotalInvest">Rp 0</strong></div>
+            <div class="flex justify-between"><span>Minimal Terjual (BEP)</span><strong id="bepUnits" class="text-base font-extrabold accent-text">0 pcs</strong></div>
+            <div class="flex justify-between"><span>Target Omzet Balik Modal</span><strong id="bepRevenue">Rp 0</strong></div>
+            <p id="bepNote" class="text-[11px] text-purple-900/80 pt-1 border-t border-purple-100"></p>
+          </div>
+        </div>
+
+        <!-- Panel 4: Generator Skrip & Hook Video -->
+        <div id="proPanel-script" class="pro-panel hidden space-y-2.5">
+          <p class="text-[11px] text-slate-500">Otomatis mengambil Nama Produk, Harga Jual &amp; Keunggulan dari input kalkulator &amp; SEO.</p>
+          <button id="btnGenVideoScript" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-bold accent-bg text-white hover:opacity-95 transition">
+            Buat 3 Hook &amp; Skrip Video 20 Detik
+          </button>
+          <div id="videoScriptOutput" class="space-y-2 hidden">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-bold text-slate-700 uppercase">Hasil Skrip Video</span>
+              <button id="btnCopyVideoScript" type="button" class="text-[10px] font-bold accent-bg text-white px-2.5 py-1 rounded-lg">Salin Skrip</button>
+            </div>
+            <pre id="videoScriptText" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-200"></pre>
+          </div>
+        </div>
+
+        <!-- Panel 5: Rekap Order Harian -->
+        <div id="proPanel-ledger" class="pro-panel hidden space-y-3">
+          <div class="grid grid-cols-12 gap-2">
+            <input id="ledgerName" type="text" placeholder="Nama produk" class="input-field text-xs col-span-6" />
+            <input id="ledgerQty" type="number" min="1" value="1" placeholder="Qty" class="input-field text-xs col-span-2 text-center" />
+            <input id="ledgerProfitUnit" type="text" inputmode="numeric" placeholder="Laba/pcs" class="input-field text-xs col-span-4" />
+          </div>
+          <button id="btnAddLedger" type="button" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            + Catat Order Hari Ini
+          </button>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+              <span class="block text-[10px] font-semibold text-slate-500 uppercase">Total Terjual</span>
+              <strong id="ledgerTotalQty" class="text-sm text-slate-800">0 pcs</strong>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+              <span class="block text-[10px] font-semibold text-emerald-700 uppercase">Total Laba Bersih</span>
+              <strong id="ledgerTotalProfit" class="text-sm text-emerald-800">Rp 0</strong>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[11px] font-semibold text-slate-500">Riwayat Catatan Order</span>
+            <div class="flex gap-2">
+              <button id="btnExportLedgerCsv" type="button" class="text-[10px] font-bold text-emerald-700 hover:underline">Export CSV</button>
+              <button id="btnClearLedger" type="button" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus Semua</button>
+            </div>
+          </div>
+          <div id="ledgerList" class="space-y-1.5 max-h-48 overflow-y-auto">
+            <p class="text-[11px] text-slate-400 text-center py-3 bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada order tercatat.</p>
+          </div>
+        </div>
+
+        <!-- Panel 6: Template Balasan Chat CS -->
+        <div id="proPanel-chat" class="pro-panel hidden space-y-2">
+          <p class="text-[11px] text-slate-500">Ketuk tombol <strong>Salin</strong> untuk membalas chat pembeli dengan cepat &amp; ramah:</p>
+          <div id="csTemplateList" class="space-y-2"></div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Riwayat Tersimpan -->
     <section class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
       <div class="flex items-center justify-between gap-2">
@@ -664,6 +840,7 @@
     (function () {
       const STORAGE_KEY = 'kalkulator_hpp_margin_saved_v1';
       const LICENSE_KEY = 'kalkulator_hpp_license_fafishop_v1';
+      const LEDGER_KEY = 'kalkulator_hpp_ledger_fafishop_v1';
       const TRIAL_DAYS = 7;
       const TRIAL_MAX_PRODUCTS = 2;
       const BUY_URL = 'https://lynk.id/fafi1204';
@@ -804,6 +981,45 @@
         btnCopySeoTitle: $('btnCopySeoTitle'),
         btnCopySeoKeywords: $('btnCopySeoKeywords'),
         btnCopySeoDesc: $('btnCopySeoDesc'),
+        proLockedOverlay: $('proLockedOverlay'),
+        proUnlockedContent: $('proUnlockedContent'),
+        btnUnlockPro: $('btnUnlockPro'),
+        promoDiscPct: $('promoDiscPct'),
+        promoVoucherRp: $('promoVoucherRp'),
+        promoResultBox: $('promoResultBox'),
+        promoFinalPrice: $('promoFinalPrice'),
+        promoNetProfit: $('promoNetProfit'),
+        promoMarginPct: $('promoMarginPct'),
+        promoMaxDisc: $('promoMaxDisc'),
+        cmpShopeeFee: $('cmpShopeeFee'),
+        cmpShopeePayout: $('cmpShopeePayout'),
+        cmpShopeeProfit: $('cmpShopeeProfit'),
+        cmpShopeeMargin: $('cmpShopeeMargin'),
+        cmpTiktokFee: $('cmpTiktokFee'),
+        cmpTiktokPayout: $('cmpTiktokPayout'),
+        cmpTiktokProfit: $('cmpTiktokProfit'),
+        cmpTiktokMargin: $('cmpTiktokMargin'),
+        cmpWinnerText: $('cmpWinnerText'),
+        bepCapital: $('bepCapital'),
+        bepAdsBudget: $('bepAdsBudget'),
+        bepTotalInvest: $('bepTotalInvest'),
+        bepUnits: $('bepUnits'),
+        bepRevenue: $('bepRevenue'),
+        bepNote: $('bepNote'),
+        btnGenVideoScript: $('btnGenVideoScript'),
+        videoScriptOutput: $('videoScriptOutput'),
+        videoScriptText: $('videoScriptText'),
+        btnCopyVideoScript: $('btnCopyVideoScript'),
+        ledgerName: $('ledgerName'),
+        ledgerQty: $('ledgerQty'),
+        ledgerProfitUnit: $('ledgerProfitUnit'),
+        btnAddLedger: $('btnAddLedger'),
+        ledgerTotalQty: $('ledgerTotalQty'),
+        ledgerTotalProfit: $('ledgerTotalProfit'),
+        ledgerList: $('ledgerList'),
+        btnExportLedgerCsv: $('btnExportLedgerCsv'),
+        btnClearLedger: $('btnClearLedger'),
+        csTemplateList: $('csTemplateList'),
         toast: $('toast'),
         toastText: $('toastText')
       };
@@ -1100,6 +1316,7 @@
           preset: state.preset,
           mode: state.mode
         };
+        if (typeof updateProCalculations === 'function') updateProCalculations();
       }
 
       function renderHistory() {
@@ -1798,6 +2015,10 @@
         els.tokenFormWrap.classList.toggle('hidden', active);
         els.activeLicenseInfo.classList.toggle('hidden', !active);
         els.buyLinkBtn.classList.toggle('hidden', active);
+        if (els.proLockedOverlay && els.proUnlockedContent) {
+          els.proLockedOverlay.classList.toggle('hidden', active);
+          els.proUnlockedContent.classList.toggle('hidden', !active);
+        }
         els.buyLinkBtn.href = BUY_URL;
         if (active) {
           els.activeTokenLabel.textContent = state.license.token;
@@ -2046,7 +2267,310 @@
         copyTextSmart(lastSeoData.descText, 'Deskripsi produk berhasil disalin!');
       });
 
+      // ===== Toolkit Pro Seller (6 Fitur Khusus Lisensi Berbayar) =====
+      let ledgerItems = [];
+      let activeProTab = 'promo';
+      let lastVideoScript = '';
+
+      const CS_TEMPLATES = [
+        {
+          title: 'Cek Stok Ready',
+          text: 'Halo Kak! Terima kasih sudah chat 😊 Produk ini ready stok dan siap kirim hari ini selama masih bisa di-checkout ya. Silakan pilih warna/ukuran yang diinginkan sebelum kehabisan!'
+        },
+        {
+          title: 'Menjawab Permintaan Diskon',
+          text: 'Halo Kak! Harga yang tertera sudah harga promo terbaik dari toko kami 😊 Supaya makin hemat, Kakak bisa klaim voucher toko dan gratis ongkir yang tersedia di halaman checkout ya.'
+        },
+        {
+          title: 'Follow-Up Pesanan Belum Dibayar',
+          text: 'Halo Kak, sekadar mengingatkan pesanan Kakak masih menunggu pembayaran supaya stoknya tidak terambil pembeli lain. Jika ada kendala saat checkout, kabari kami ya 🙏'
+        },
+        {
+          title: 'Info Paket Sudah Dikirim',
+          text: 'Terima kasih sudah order di toko kami Kak! Paket sedang kami proses dan akan segera diserahkan ke ekspedisi. Semoga paketnya sampai dengan aman & sesuai harapan ya 😊'
+        },
+        {
+          title: 'Penanganan Komplain Ramah',
+          text: 'Mohon maaf atas ketidaknyamanannya Kak 🙏 Boleh kirimkan foto/video unboxing paketnya agar kami bisa bantu cek dan berikan solusi terbaik secepatnya?'
+        },
+        {
+          title: 'Ajakan Ulasan Bintang 5',
+          text: 'Halo Kak, semoga produknya suka dan nyaman dipakai ya! Jika Kakak puas dengan pesanan ini, kami sangat berterima kasih atas ulasan & bintang 5-nya untuk membantu toko kecil kami berkembang ✨'
+        }
+      ];
+
+      function switchProTab(tabName) {
+        activeProTab = tabName;
+        document.querySelectorAll('.pro-tab-btn').forEach((btn) => {
+          const on = btn.dataset.proTab === tabName;
+          btn.className = on
+            ? 'pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold accent-bg text-white transition'
+            : 'pro-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-50 text-purple-900 border border-purple-100 transition';
+        });
+        document.querySelectorAll('.pro-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `proPanel-${tabName}`);
+        });
+        updateProCalculations();
+      }
+
+      function updateProCalculations() {
+        if (!lastCalc) return;
+        const totalCost = lastCalc.hpp + lastCalc.packing + lastCalc.ads;
+        const basePrice = lastCalc.sellingPrice;
+        const feePctDecimal = (lastCalc.adminPct + lastCalc.promoPct + lastCalc.affPct) / 100;
+
+        // 1. Promo / Flash Sale
+        const discPct = Math.max(0, Math.min(95, parseDecimal(els.promoDiscPct.value)));
+        const voucherRp = parseRupiah(els.promoVoucherRp.value);
+        const finalPrice = Math.max(0, Math.round(basePrice * (1 - discPct / 100)) - voucherRp);
+        const promoFee = Math.round(finalPrice * feePctDecimal) + lastCalc.processFee;
+        const promoProfit = finalPrice - promoFee - totalCost;
+        const promoMargin = finalPrice > 0 ? (promoProfit / finalPrice) * 100 : 0;
+
+        // Max discount before loss
+        let maxDiscPct = 0;
+        const denom = 1 - feePctDecimal;
+        if (basePrice > 0 && denom > 0.01) {
+          const minPriceNeeded = (totalCost + lastCalc.processFee) / denom;
+          const afterVoucherLimit = basePrice - voucherRp;
+          if (afterVoucherLimit > minPriceNeeded) {
+            maxDiscPct = Math.max(0, ((basePrice - voucherRp - minPriceNeeded) / basePrice) * 100);
+          }
+        }
+
+        els.promoFinalPrice.textContent = formatRp(finalPrice);
+        els.promoNetProfit.textContent = formatRp(promoProfit);
+        els.promoMarginPct.textContent = formatPct(promoMargin);
+        els.promoMaxDisc.textContent = formatPct(maxDiscPct);
+        els.promoResultBox.className = promoProfit < 0
+          ? 'rounded-xl p-3.5 border space-y-1.5 text-xs bg-rose-50 border-rose-200 text-rose-900'
+          : (promoMargin < 10
+            ? 'rounded-xl p-3.5 border space-y-1.5 text-xs bg-amber-50 border-amber-200 text-amber-900'
+            : 'rounded-xl p-3.5 border space-y-1.5 text-xs bg-emerald-50 border-emerald-200 text-emerald-900');
+
+        // 2. Shopee vs TikTok side-by-side
+        const shFee = Math.round(basePrice * ((6.5 + 4.5 + 5) / 100)) + 1250;
+        const shPay = basePrice - shFee;
+        const shProfit = shPay - totalCost;
+        const shMargin = basePrice > 0 ? (shProfit / basePrice) * 100 : 0;
+
+        const ttFee = Math.round(basePrice * ((6 + 5 + 5) / 100));
+        const ttPay = basePrice - ttFee;
+        const ttProfit = ttPay - totalCost;
+        const ttMargin = basePrice > 0 ? (ttProfit / basePrice) * 100 : 0;
+
+        els.cmpShopeeFee.textContent = formatRp(shFee);
+        els.cmpShopeePayout.textContent = formatRp(shPay);
+        els.cmpShopeeProfit.textContent = formatRp(shProfit);
+        els.cmpShopeeProfit.className = shProfit < 0 ? 'text-rose-600' : 'text-emerald-700';
+        els.cmpShopeeMargin.textContent = formatPct(shMargin);
+
+        els.cmpTiktokFee.textContent = formatRp(ttFee);
+        els.cmpTiktokPayout.textContent = formatRp(ttPay);
+        els.cmpTiktokProfit.textContent = formatRp(ttProfit);
+        els.cmpTiktokProfit.className = ttProfit < 0 ? 'text-rose-600' : 'text-emerald-700';
+        els.cmpTiktokMargin.textContent = formatPct(ttMargin);
+
+        const diff = Math.abs(ttProfit - shProfit);
+        if (shProfit === ttProfit) {
+          els.cmpWinnerText.textContent = 'Laba Shopee & TikTok Shop saat ini sama besar.';
+        } else if (ttProfit > shProfit) {
+          els.cmpWinnerText.textContent = `TikTok Shop lebih untung ${formatRp(diff)} / pcs dibanding Shopee.`;
+        } else {
+          els.cmpWinnerText.textContent = `Shopee lebih untung ${formatRp(diff)} / pcs dibanding TikTok Shop.`;
+        }
+
+        // 3. BEP Balik Modal
+        const cap = parseRupiah(els.bepCapital.value);
+        const adsTot = parseRupiah(els.bepAdsBudget.value);
+        const totalInvest = cap + adsTot;
+        els.bepTotalInvest.textContent = formatRp(totalInvest);
+        if (lastCalc.profit <= 0) {
+          els.bepUnits.textContent = 'Belum bisa BEP';
+          els.bepRevenue.textContent = '-';
+          els.bepNote.textContent = 'Laba per pcs masih 0 atau minus. Naikkan harga jual terlebih dahulu.';
+        } else {
+          const units = Math.ceil(totalInvest / lastCalc.profit);
+          els.bepUnits.textContent = `${formatNumberID(units)} pcs`;
+          els.bepRevenue.textContent = formatRp(units * basePrice);
+          els.bepNote.textContent = `Setelah terjual ${formatNumberID(units)} pcs, penjualan berikutnya menjadi keuntungan bersih.`;
+        }
+
+        // Pre-fill ledger product name & profit placeholder smoothly if blank
+        if (!els.ledgerName.value) els.ledgerName.value = lastCalc.name;
+        if (!els.ledgerProfitUnit.value && lastCalc.profit > 0) {
+          els.ledgerProfitUnit.value = formatNumberID(lastCalc.profit);
+        }
+      }
+
+      function generateVideoScript() {
+        const name = (els.productName.value || 'Produk Pilihan').trim();
+        const price = lastCalc && lastCalc.sellingPrice > 0 ? formatRp(lastCalc.sellingPrice) : 'harga terjangkau';
+        const highlights = (els.seoHighlights.value || 'bahan nyaman, rapi dipakai').trim();
+        const audience = (els.seoAudience.value || 'pemakaian harian').trim();
+        const script = [
+          `3 PILIHAN HOOK (0–3 detik):`,
+          `1. "Capek cari ${name} yang beneran enak buat ${audience}? Lihat ini dulu!"`,
+          `2. "Jujur kaget sama kualitas ${name} harga ${price} ini..."`,
+          `3. "Banyak yang nanya, apa sih bedanya ${name} ini sama yang biasa?"`,
+          ``,
+          `NASKAH VOICEOVER (15–20 detik):`,
+          `"Kalau kamu butuh ${name} yang ${highlights}, wajib banget coba yang satu ini. Pas dipakai buat ${audience}, hasilnya tetap rapi dan nyaman seharian. Harganya juga masih ramah di kantong, cuma ${price}. Mumpung stoknya masih ada, langsung cek keranjang atau link di bio sekarang ya!"`,
+          ``,
+          `CAPTION SINGKAT:`,
+          `Akhirnya ketemu ${name} yang ${highlights} buat ${audience} ✨ Harga ${price}, stok terbatas — langsung checkout sekarang!`,
+          `— Dibuat dengan Toolkit Pro fafishop`
+        ].join('\n');
+        lastVideoScript = script;
+        els.videoScriptText.textContent = script;
+        els.videoScriptOutput.classList.remove('hidden');
+        showToast('Skrip video berhasil dibuat!');
+      }
+
+      function loadLedger() {
+        try {
+          const raw = localStorage.getItem(LEDGER_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) ledgerItems = parsed;
+          }
+        } catch (e) {
+          ledgerItems = [];
+        }
+      }
+
+      function saveLedger() {
+        try {
+          localStorage.setItem(LEDGER_KEY, JSON.stringify(ledgerItems));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function renderLedger() {
+        let totQty = 0;
+        let totProfit = 0;
+        ledgerItems.forEach((x) => {
+          totQty += x.qty;
+          totProfit += x.qty * x.profitUnit;
+        });
+        els.ledgerTotalQty.textContent = `${formatNumberID(totQty)} pcs`;
+        els.ledgerTotalProfit.textContent = formatRp(totProfit);
+
+        if (ledgerItems.length === 0) {
+          els.ledgerList.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-3 bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada order tercatat.</p>';
+          return;
+        }
+        els.ledgerList.innerHTML = ledgerItems.map((x) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+            <div class="min-w-0">
+              <p class="font-bold text-slate-800 truncate">${escapeHtml(x.name)}</p>
+              <p class="text-[10px] text-slate-500">${escapeHtml(x.date)} • ${x.qty} pcs × ${formatRp(x.profitUnit)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <strong class="text-emerald-700">${formatRp(x.qty * x.profitUnit)}</strong>
+              <button type="button" data-del-ledger="${x.id}" class="del-ledger-btn text-slate-400 hover:text-rose-600 font-bold px-1">×</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderCsTemplates() {
+        els.csTemplateList.innerHTML = CS_TEMPLATES.map((tpl, idx) => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-slate-800">${escapeHtml(tpl.title)}</p>
+              <button type="button" data-cs-idx="${idx}" class="copy-cs-btn text-[10px] font-bold accent-bg text-white px-2.5 py-1 rounded-lg hover:opacity-95">Salin</button>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(tpl.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      // Wire Pro events
+      document.querySelectorAll('.pro-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchProTab(btn.dataset.proTab));
+      });
+      els.btnUnlockPro.addEventListener('click', () => {
+        openLicenseModal(isTrialExpired(), 'Aktifkan kode token untuk membuka seluruh 6 fitur Toolkit Pro Seller selamanya (hingga 3 device).');
+      });
+      els.promoDiscPct.addEventListener('input', updateProCalculations);
+      attachRupiahFormatter(els.promoVoucherRp);
+      els.promoVoucherRp.addEventListener('input', updateProCalculations);
+      attachRupiahFormatter(els.bepCapital);
+      els.bepCapital.addEventListener('input', updateProCalculations);
+      attachRupiahFormatter(els.bepAdsBudget);
+      els.bepAdsBudget.addEventListener('input', updateProCalculations);
+      els.btnGenVideoScript.addEventListener('click', generateVideoScript);
+      els.btnCopyVideoScript.addEventListener('click', () => {
+        if (lastVideoScript) copyTextSmart(lastVideoScript, 'Skrip video berhasil disalin!');
+      });
+
+      attachRupiahFormatter(els.ledgerProfitUnit);
+      els.btnAddLedger.addEventListener('click', () => {
+        const name = (els.ledgerName.value || (lastCalc && lastCalc.name) || 'Produk').trim();
+        const qty = Math.max(1, parseInt(els.ledgerQty.value, 10) || 1);
+        const profitUnit = parseRupiah(els.ledgerProfitUnit.value);
+        if (profitUnit <= 0) {
+          showToast('Masukkan nominal laba per pcs.');
+          return;
+        }
+        ledgerItems.unshift({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+          date: getDateStamp(),
+          name,
+          qty,
+          profitUnit
+        });
+        saveLedger();
+        renderLedger();
+        showToast('Order berhasil dicatat!');
+      });
+      els.ledgerList.addEventListener('click', (e) => {
+        const del = e.target.closest('.del-ledger-btn');
+        if (!del) return;
+        const id = del.dataset.delLedger;
+        ledgerItems = ledgerItems.filter((x) => x.id !== id);
+        saveLedger();
+        renderLedger();
+      });
+      els.btnClearLedger.addEventListener('click', () => {
+        ledgerItems = [];
+        saveLedger();
+        renderLedger();
+        showToast('Semua catatan order dihapus.');
+      });
+      els.btnExportLedgerCsv.addEventListener('click', () => {
+        if (ledgerItems.length === 0) {
+          showToast('Belum ada order untuk di-export.');
+          return;
+        }
+        const headers = ['Tanggal', 'Nama Produk', 'Qty', 'Laba per pcs', 'Total Laba'];
+        const rows = ledgerItems.map((x) => [
+          csvCell(x.date),
+          csvCell(x.name),
+          x.qty,
+          x.profitUnit,
+          x.qty * x.profitUnit
+        ].join(','));
+        const csvContent = '\uFEFF' + [headers.map(csvCell).join(','), ...rows].join('\r\n');
+        downloadBlob(csvContent, `rekap-order-fafishop-${getDateStamp()}.csv`, 'text/csv;charset=utf-8;');
+        showToast('Rekap order CSV diunduh!');
+      });
+
+      els.csTemplateList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-cs-btn');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.csIdx, 10);
+        if (CS_TEMPLATES[idx]) {
+          copyTextSmart(CS_TEMPLATES[idx].text, `Template "${CS_TEMPLATES[idx].title}" disalin!`);
+        }
+      });
+
       // Init
+      loadLedger();
+      renderLedger();
+      renderCsTemplates();
       loadLicense();
       loadHistory();
       renderHistory();
