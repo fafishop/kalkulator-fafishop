@@ -86,6 +86,21 @@
     </div>
   </header>
 
+  <!-- License / Trial Status Bar -->
+  <div id="licenseBar" class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-3xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="licenseDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+        <p id="licenseStatusText" class="text-[11px] font-semibold text-amber-900 truncate">
+          Mode Uji Coba • Sisa 7 hari
+        </p>
+      </div>
+      <button id="btnOpenLicense" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white active:scale-95 transition shrink-0">
+        Aktivasi / Beli
+      </button>
+    </div>
+  </div>
+
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
     <!-- Mode Tabs -->
@@ -396,7 +411,7 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Export JSON</span>
+          <span>Export JSON</span><span class="lock-icon text-[10px]">🔒</span>
         </button>
         <button id="btnExportCsv" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition flex items-center justify-center gap-1">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -405,7 +420,7 @@
             <line x1="8" y1="13" x2="16" y2="13"></line>
             <line x1="8" y1="17" x2="16" y2="17"></line>
           </svg>
-          <span>Export CSV</span>
+          <span>Export CSV</span><span class="lock-icon text-[10px]">🔒</span>
         </button>
         <button id="btnImportJson" type="button" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 active:scale-95 transition flex items-center justify-center gap-1">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -413,7 +428,7 @@
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>Import JSON</span>
+          <span>Import JSON</span><span class="lock-icon text-[10px]">🔒</span>
         </button>
         <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
       </div>
@@ -506,6 +521,66 @@
     </div>
   </div>
 
+  <!-- License / Activation & Trial Expired Modal -->
+  <div id="licenseModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-purple-200">
+      <div class="accent-bg text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <p id="licModalKicker" class="text-[10px] font-bold uppercase tracking-widest text-purple-200">Lisensi fafishop</p>
+          <h2 id="licModalTitle" class="text-base font-extrabold leading-snug mt-0.5">Buka Akses Penuh Selamanya</h2>
+        </div>
+        <button id="btnCloseLicense" type="button" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0" aria-label="Tutup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs text-slate-700">
+        <p id="licModalDesc" class="leading-relaxed">
+          Masa uji coba gratis memberikan akses terbatas selama <strong>7 hari</strong>. Aktifkan kode token setelah pembelian untuk membuka semua fitur hingga <strong>3 perangkat</strong>.
+        </p>
+
+        <div class="rounded-xl bg-purple-50/70 border border-purple-100 p-3 space-y-1.5 text-[11px] text-purple-950">
+          <p class="font-bold">Fitur yang terbuka dengan Token Penuh:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Simpan hingga <strong>50 produk</strong> (uji coba maks. 2 produk)</li>
+            <li>Akses penuh <strong>Export JSON, CSV/Excel &amp; Import JSON</strong></li>
+            <li>Buka seluruh <strong>6 Bab E-book Panduan</strong> di dalam aplikasi</li>
+            <li>Berlaku <strong>selamanya</strong> hingga <strong>3 device</strong> (HP / Laptop)</li>
+          </ul>
+        </div>
+
+        <!-- Token Input Form -->
+        <div id="tokenFormWrap" class="space-y-2.5">
+          <label for="tokenInput" class="block text-xs font-bold text-slate-800">Sudah punya kode token? Masukkan di sini:</label>
+          <input id="tokenInput" type="text" class="input-field uppercase tracking-wider text-center font-extrabold" placeholder="FAFI-XXXX-XX" autocomplete="off" />
+          <p id="tokenFeedback" class="hidden text-[11px] font-semibold rounded-lg px-3 py-2"></p>
+          <button id="btnActivateToken" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold accent-bg text-white hover:opacity-95 active:scale-95 transition shadow-sm">
+            Aktifkan Lisensi
+          </button>
+          <p id="demoHint" class="hidden text-[10px] text-slate-400 text-center">
+            Mode pratinjau: gunakan token uji <strong>FAFI-DEMO-01</strong> sebelum URL Google Sheets dipasang.
+          </p>
+        </div>
+
+        <!-- Active License Info (shown when unlocked) -->
+        <div id="activeLicenseInfo" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1.5 text-emerald-900">
+          <p class="font-extrabold text-sm">Lisensi Aktif ✓</p>
+          <p class="text-[11px]">Token: <strong id="activeTokenLabel" class="font-mono">-</strong></p>
+          <p class="text-[11px]">Perangkat terdaftar: <strong id="activeDevicesLabel">1 / 3</strong></p>
+          <p class="text-[10px] text-emerald-700/90 pt-1">ID Perangkat ini: <span id="thisDeviceIdLabel" class="font-mono">-</span></p>
+        </div>
+
+        <div class="pt-1 border-t border-slate-100 flex flex-col gap-2">
+          <a id="buyLinkBtn" href="https://lynk.id/fafi1204" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-center bg-amber-400 hover:bg-amber-300 text-slate-900 transition shadow-sm">
+            Beli Akses Penuh di Lynk.id →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
     <div id="toastText" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
@@ -514,6 +589,13 @@
   <script>
     (function () {
       const STORAGE_KEY = 'kalkulator_hpp_margin_saved_v1';
+      const LICENSE_KEY = 'kalkulator_hpp_license_fafishop_v1';
+      const TRIAL_DAYS = 7;
+      const TRIAL_MAX_PRODUCTS = 2;
+      const BUY_URL = 'https://lynk.id/fafi1204';
+      // Tempel URL Web App Google Apps Script di sini (contoh: 'https://script.google.com/macros/s/AKfycb.../exec')
+      // Jika masih kosong (""), aplikasi berjalan dalam mode pratinjau lokal dan menerima token uji FAFI-DEMO-01.
+      const LICENSE_API_URL = 'https://script.google.com/macros/s/AKfycbwVJG5Li_Pnzgw0g4cAerj0zeRBbAiEJw5EUj7VW21m6K50UrCV2xkSS9SwZPBA5w-w0A/exec';
 
       const PRESETS = {
         shopee: { admin: 6.5, promo: 4.5, affiliate: 5, processFee: 1250 },
@@ -525,7 +607,15 @@
         mode: 'profit', // 'profit' | 'target'
         targetType: 'rp', // 'rp' | 'pct'
         preset: 'shopee',
-        history: []
+        history: [],
+        license: {
+          deviceId: '',
+          trialStart: 0,
+          activated: false,
+          token: '',
+          devicesUsed: 0,
+          maxDevices: 3
+        }
       };
 
       let lastCalc = null;
@@ -608,6 +698,25 @@
         btnEbookPrev: $('btnEbookPrev'),
         btnEbookNext: $('btnEbookNext'),
         ebookPageIndicator: $('ebookPageIndicator'),
+        licenseBar: $('licenseBar'),
+        licenseDot: $('licenseDot'),
+        licenseStatusText: $('licenseStatusText'),
+        btnOpenLicense: $('btnOpenLicense'),
+        licenseModal: $('licenseModal'),
+        licModalKicker: $('licModalKicker'),
+        licModalTitle: $('licModalTitle'),
+        licModalDesc: $('licModalDesc'),
+        btnCloseLicense: $('btnCloseLicense'),
+        tokenFormWrap: $('tokenFormWrap'),
+        tokenInput: $('tokenInput'),
+        tokenFeedback: $('tokenFeedback'),
+        btnActivateToken: $('btnActivateToken'),
+        demoHint: $('demoHint'),
+        activeLicenseInfo: $('activeLicenseInfo'),
+        activeTokenLabel: $('activeTokenLabel'),
+        activeDevicesLabel: $('activeDevicesLabel'),
+        thisDeviceIdLabel: $('thisDeviceIdLabel'),
+        buyLinkBtn: $('buyLinkBtn'),
         toast: $('toast'),
         toastText: $('toastText')
       };
@@ -998,6 +1107,14 @@
       }
 
       function saveCurrentProduct() {
+        if (!isLicenseActive() && isTrialExpired()) {
+          openLicenseModal(true, 'Masa uji coba 7 hari sudah berakhir. Aktifkan token untuk melanjutkan.');
+          return;
+        }
+        if (!isLicenseActive() && state.history.length >= TRIAL_MAX_PRODUCTS) {
+          openLicenseModal(false, 'Mode uji coba hanya bisa menyimpan maksimal 2 produk. Aktifkan lisensi penuh untuk menyimpan hingga 50 produk.');
+          return;
+        }
         if (!lastCalc || lastCalc.sellingPrice <= 0) {
           showToast('Perbaiki input terlebih dahulu.');
           return;
@@ -1029,6 +1146,10 @@
       }
 
       function exportJsonBackup() {
+        if (!isLicenseActive()) {
+          openLicenseModal(isTrialExpired(), 'Fitur Export JSON tersedia untuk pengguna lisensi penuh.');
+          return;
+        }
         if (state.history.length === 0) {
           showToast('Belum ada produk untuk di-export.');
           return;
@@ -1053,6 +1174,10 @@
       }
 
       function exportCsvBackup() {
+        if (!isLicenseActive()) {
+          openLicenseModal(isTrialExpired(), 'Fitur Export CSV/Excel tersedia untuk pengguna lisensi penuh.');
+          return;
+        }
         if (state.history.length === 0) {
           showToast('Belum ada produk untuk di-export.');
           return;
@@ -1247,7 +1372,13 @@
       els.btnReset.addEventListener('click', resetForm);
       els.btnExportJson.addEventListener('click', exportJsonBackup);
       els.btnExportCsv.addEventListener('click', exportCsvBackup);
-      els.btnImportJson.addEventListener('click', () => els.importFileInput.click());
+      els.btnImportJson.addEventListener('click', () => {
+        if (!isLicenseActive()) {
+          openLicenseModal(isTrialExpired(), 'Fitur Import JSON tersedia untuk pengguna lisensi penuh.');
+          return;
+        }
+        els.importFileInput.click();
+      });
       els.importFileInput.addEventListener('change', handleImportFile);
 
       els.btnClearHistory.addEventListener('click', () => {
@@ -1420,8 +1551,31 @@
 
       function renderEbookPage() {
         const page = EBOOK_PAGES[ebookPageIdx];
-        els.ebookChapterTitle.textContent = page.title;
-        els.ebookContent.innerHTML = page.html;
+        const locked = !isLicenseActive() && ebookPageIdx >= 2;
+        els.ebookChapterTitle.textContent = locked ? `${page.title} 🔒` : page.title;
+        if (locked) {
+          els.ebookContent.innerHTML = `
+            <div class="rounded-2xl p-5 text-center bg-purple-50 border border-purple-200 space-y-3">
+              <div class="w-11 h-11 rounded-full bg-purple-200/70 text-purple-900 flex items-center justify-center mx-auto text-lg">🔒</div>
+              <p class="text-sm font-extrabold text-purple-950">Bab Ini Khusus Pengguna Lisensi Penuh</p>
+              <p class="text-xs text-purple-900/80 leading-relaxed">
+                Pada mode uji coba 7 hari, kamu dapat membaca Sampul, Daftar Isi, dan Bab 1. Aktifkan kode token untuk membuka seluruh 6 Bab E-book Panduan.
+              </p>
+              <button type="button" id="btnUnlockFromEbook" class="px-4 py-2.5 rounded-xl text-xs font-bold accent-bg text-white hover:opacity-95 transition">
+                Aktifkan Token / Beli Akses Penuh
+              </button>
+            </div>
+          `;
+          const btnUnlock = document.getElementById('btnUnlockFromEbook');
+          if (btnUnlock) {
+            btnUnlock.addEventListener('click', () => {
+              closeEbook();
+              openLicenseModal(isTrialExpired(), 'Buka seluruh 6 Bab E-book Panduan dengan lisensi penuh fafishop.');
+            });
+          }
+        } else {
+          els.ebookContent.innerHTML = page.html;
+        }
         els.ebookContent.scrollTop = 0;
         els.ebookPageIndicator.textContent = `${ebookPageIdx + 1} / ${EBOOK_PAGES.length}`;
         els.ebookProgress.style.width = (((ebookPageIdx + 1) / EBOOK_PAGES.length) * 100).toFixed(0) + '%';
@@ -1472,10 +1626,208 @@
         }
       });
 
+      // License & 7-Day Trial Controller
+      function generateDeviceId() {
+        return 'DEV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      }
+
+      function loadLicense() {
+        try {
+          const raw = localStorage.getItem(LICENSE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.license = Object.assign(state.license, parsed);
+            }
+          }
+        } catch (e) {
+          // ignore
+        }
+        if (!state.license.deviceId) {
+          state.license.deviceId = generateDeviceId();
+        }
+        if (!state.license.trialStart) {
+          state.license.trialStart = Date.now();
+        }
+        saveLicense();
+      }
+
+      function saveLicense() {
+        try {
+          localStorage.setItem(LICENSE_KEY, JSON.stringify(state.license));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function isLicenseActive() {
+        return Boolean(state.license.activated && state.license.token);
+      }
+
+      function getDaysLeft() {
+        const msPassed = Math.max(0, Date.now() - (state.license.trialStart || Date.now()));
+        const daysPassed = Math.floor(msPassed / (1000 * 60 * 60 * 24));
+        return Math.max(0, TRIAL_DAYS - daysPassed);
+      }
+
+      function isTrialExpired() {
+        return !isLicenseActive() && getDaysLeft() <= 0;
+      }
+
+      function updateLicenseUI() {
+        const active = isLicenseActive();
+        const expired = isTrialExpired();
+        const daysLeft = getDaysLeft();
+
+        // Lock icons visibility
+        document.querySelectorAll('.lock-icon').forEach((el) => {
+          el.classList.toggle('hidden', active);
+        });
+
+        if (active) {
+          els.licenseBar.className = 'bg-emerald-50 border-b border-emerald-200';
+          els.licenseDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          els.licenseStatusText.className = 'text-[11px] font-semibold text-emerald-900 truncate';
+          els.licenseStatusText.textContent = `Lisensi Aktif (${state.license.devicesUsed || 1}/${state.license.maxDevices || 3} Device) • fafishop`;
+          els.btnOpenLicense.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white active:scale-95 transition shrink-0';
+          els.btnOpenLicense.textContent = 'Info Lisensi';
+        } else if (expired) {
+          els.licenseBar.className = 'bg-rose-50 border-b border-rose-200';
+          els.licenseDot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          els.licenseStatusText.className = 'text-[11px] font-semibold text-rose-900 truncate';
+          els.licenseStatusText.textContent = 'Masa Uji Coba 7 Hari Berakhir';
+          els.btnOpenLicense.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white active:scale-95 transition shrink-0';
+          els.btnOpenLicense.textContent = 'Beli / Aktivasi';
+        } else {
+          els.licenseBar.className = 'bg-amber-50 border-b border-amber-200';
+          els.licenseDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+          els.licenseStatusText.className = 'text-[11px] font-semibold text-amber-900 truncate';
+          els.licenseStatusText.textContent = `Mode Uji Coba Terbatas • Sisa ${daysLeft} hari`;
+          els.btnOpenLicense.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white active:scale-95 transition shrink-0';
+          els.btnOpenLicense.textContent = 'Aktivasi / Beli';
+        }
+
+        els.demoHint.classList.toggle('hidden', Boolean(LICENSE_API_URL) || active);
+        els.tokenFormWrap.classList.toggle('hidden', active);
+        els.activeLicenseInfo.classList.toggle('hidden', !active);
+        els.buyLinkBtn.classList.toggle('hidden', active);
+        els.buyLinkBtn.href = BUY_URL;
+        if (active) {
+          els.activeTokenLabel.textContent = state.license.token;
+          els.activeDevicesLabel.textContent = `${state.license.devicesUsed || 1} / ${state.license.maxDevices || 3}`;
+          els.thisDeviceIdLabel.textContent = state.license.deviceId;
+        }
+      }
+
+      let modalLockedOpen = false;
+      function openLicenseModal(forceLock, customMsg) {
+        modalLockedOpen = Boolean(forceLock);
+        const active = isLicenseActive();
+        els.btnCloseLicense.classList.toggle('hidden', modalLockedOpen && !active);
+        if (active) {
+          els.licModalKicker.textContent = 'Status Lisensi';
+          els.licModalTitle.textContent = 'Akses Penuh Sudah Aktif';
+          els.licModalDesc.textContent = 'Terima kasih sudah mendukung fafishop! Semua fitur kalkulator, Export/Import, dan E-book Panduan sudah terbuka.';
+        } else if (forceLock) {
+          els.licModalKicker.textContent = 'Uji Coba Selesai';
+          els.licModalTitle.textContent = 'Masa Uji Coba 7 Hari Berakhir';
+          els.licModalDesc.innerHTML = customMsg || 'Masa uji coba gratis 7 hari kamu sudah selesai. Silakan beli akses penuh di <strong>Lynk.id</strong> lalu masukkan kode token untuk melanjutkan.';
+        } else {
+          els.licModalKicker.textContent = 'Lisensi fafishop';
+          els.licModalTitle.textContent = 'Buka Akses Penuh Selamanya';
+          els.licModalDesc.innerHTML = customMsg || 'Saat ini kamu memakai mode uji coba terbatas (7 hari). Masukkan kode token setelah pembelian untuk membuka semua fitur hingga <strong>3 device</strong>.';
+        }
+        els.tokenFeedback.classList.add('hidden');
+        updateLicenseUI();
+        els.licenseModal.classList.remove('hidden');
+      }
+
+      function closeLicenseModal() {
+        if (modalLockedOpen && !isLicenseActive()) return;
+        els.licenseModal.classList.add('hidden');
+      }
+
+      function setTokenFeedback(msg, isOk) {
+        els.tokenFeedback.textContent = msg;
+        els.tokenFeedback.className = isOk
+          ? 'text-[11px] font-semibold rounded-lg px-3 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200'
+          : 'text-[11px] font-semibold rounded-lg px-3 py-2 bg-rose-50 text-rose-700 border border-rose-200';
+      }
+
+      async function activateToken() {
+        const token = (els.tokenInput.value || '').trim().toUpperCase();
+        if (token.length < 5) {
+          setTokenFeedback('Masukkan kode token yang valid (contoh: FAFI-XXXX-XX).', false);
+          return;
+        }
+        els.btnActivateToken.disabled = true;
+        els.btnActivateToken.textContent = 'Memeriksa token...';
+        els.tokenFeedback.classList.add('hidden');
+
+        try {
+          if (!LICENSE_API_URL) {
+            // Mode pratinjau lokal sebelum Google Apps Script URL dipasang
+            if (token === 'FAFI-DEMO-01') {
+              state.license.activated = true;
+              state.license.token = token;
+              state.license.devicesUsed = 1;
+              state.license.maxDevices = 3;
+              saveLicense();
+              modalLockedOpen = false;
+              updateLicenseUI();
+              setTokenFeedback('Token demo berhasil diaktifkan! Semua fitur terbuka.', true);
+              showToast('Lisensi penuh aktif (Mode Demo)!');
+              setTimeout(closeLicenseModal, 900);
+            } else {
+              setTokenFeedback('URL Google Sheets belum dipasang. Untuk uji coba sekarang, gunakan token: FAFI-DEMO-01', false);
+            }
+            return;
+          }
+
+          const url = `${LICENSE_API_URL}?action=activate&token=${encodeURIComponent(token)}&deviceId=${encodeURIComponent(state.license.deviceId)}`;
+          const res = await fetch(url, { method: 'GET' });
+          const data = await res.json();
+          if (data && data.ok) {
+            state.license.activated = true;
+            state.license.token = token;
+            state.license.devicesUsed = data.devicesUsed || 1;
+            state.license.maxDevices = data.maxDevices || 3;
+            saveLicense();
+            modalLockedOpen = false;
+            updateLicenseUI();
+            setTokenFeedback(data.message || 'Lisensi berhasil diaktifkan!', true);
+            showToast('Akses penuh berhasil dibuka!');
+            setTimeout(closeLicenseModal, 900);
+          } else {
+            setTokenFeedback((data && data.message) || 'Token tidak valid atau batas 3 perangkat sudah penuh.', false);
+          }
+        } catch (err) {
+          setTokenFeedback('Gagal menghubungi server lisensi. Periksa koneksi internet dan coba lagi.', false);
+        } finally {
+          els.btnActivateToken.disabled = false;
+          els.btnActivateToken.textContent = 'Aktifkan Lisensi';
+        }
+      }
+
+      els.btnOpenLicense.addEventListener('click', () => openLicenseModal(isTrialExpired()));
+      els.btnCloseLicense.addEventListener('click', closeLicenseModal);
+      els.licenseModal.addEventListener('click', (e) => {
+        if (e.target === els.licenseModal && (!modalLockedOpen || isLicenseActive())) closeLicenseModal();
+      });
+      els.btnActivateToken.addEventListener('click', activateToken);
+      els.tokenInput.addEventListener('input', () => {
+        els.tokenInput.value = els.tokenInput.value.toUpperCase();
+      });
+
       // Init
+      loadLicense();
       loadHistory();
       renderHistory();
+      updateLicenseUI();
       calculate();
+      if (isTrialExpired()) {
+        openLicenseModal(true);
+      }
     })();
   </script>
 </body>
